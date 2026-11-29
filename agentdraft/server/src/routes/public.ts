@@ -15,6 +15,7 @@ import { directDownloadThreshold } from "../lib/deploy";
 import { normalizeSitePath } from "../lib/pathNormalize";
 import { currentSettings, draftUrl, expired, findDraft, findProject } from "../lib/state";
 import { escapeHtml, gatePage, passwordToggleHash, systemPage } from "../lib/viewerPages";
+import { prefixed } from "../lib/joinFields";
 
 export const viewer = new Hono({ strict: false });
 
@@ -196,7 +197,7 @@ viewer.get("/d/:slug/*", async c => {
     return viewerNotFound();
   }
   if (/^\/(?:_data|_unlock|~c)(?:\/|$)/.test(path)) return viewerNotFound();
-  const [entry] = await db.select({ file: files, blob: blobs, stored: blobObjects }).from(files)
+  const [entry] = await db.select({ file: prefixed(files, "f"), blob: prefixed(blobs, "b"), stored: blobObjects }).from(files)
     .innerJoin(blobs, eq(blobs.id, files.blobId))
     .leftJoin(blobObjects, eq(blobObjects.id, blobs.objectId))
     .where(and(eq(files.versionId, state.draft.currentVersionId), eq(files.path, path)));

@@ -2,6 +2,7 @@ import { blobObjects, blobs, buckets, files } from "@defs";
 import { and, eq } from "drizzle-orm";
 import { db, storage } from "edgespark";
 import { invalid } from "./http";
+import { aliased } from "./joinFields";
 
 export type Collection = {
   viewers: Array<"add" | "read">;
@@ -57,7 +58,7 @@ export function parseCollections(bytes: ArrayBuffer) {
 
 export async function versionCollections(versionId: string | null) {
   if (!versionId) return new Map<string, Collection>();
-  const [row] = await db.select({ key: blobs.r2Key, shared: blobObjects.r2Key, size: files.size }).from(files)
+  const [row] = await db.select({ key: blobs.r2Key, shared: aliased(blobObjects.r2Key, "shared_r2_key"), size: files.size }).from(files)
     .innerJoin(blobs, eq(files.blobId, blobs.id)).leftJoin(blobObjects, eq(blobObjects.id, blobs.objectId)).where(and(eq(files.versionId, versionId), eq(files.path, "/agentdraft.json")));
   if (!row || row.size > manifestLimit) return new Map<string, Collection>();
   const stored = await storage.from(buckets.draftAssets).get(row.shared ?? row.key);

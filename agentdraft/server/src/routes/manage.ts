@@ -16,6 +16,7 @@ import { generateApiKey } from "../lib/keys";
 import { randomSlug } from "../lib/random";
 import { currentSettings, draftUrl, draftView, expiryFromDays, findDraft, findProject, inbox, projectView, requireDraft } from "../lib/state";
 import type { AppEnv, Principal } from "../middleware/managementAuth";
+import { prefixed } from "../lib/joinFields";
 
 export const manage = new Hono<AppEnv>();
 manage.route("/", settingsRoutes);
@@ -184,7 +185,7 @@ manage.get("/projects/:slug/drafts", async c => {
     archived ? archiveCondition(config) : not(archiveCondition(config)));
   const [[{ total }], rows] = await Promise.all([
     db.select({ total: count() }).from(drafts).where(filter),
-    db.select({ draft: drafts, version: versions, versionNumber: versionOrdinal() }).from(drafts)
+    db.select({ draft: prefixed(drafts, "d"), version: versions, versionNumber: versionOrdinal() }).from(drafts)
       .leftJoin(versions, eq(versions.id, drafts.currentVersionId)).where(filter)
       .orderBy(desc(drafts.updatedAt), drafts.id).limit(listLimit).offset(offset),
   ]);
@@ -327,7 +328,7 @@ manage.get("/archive", async c => {
   const filter = and(isNull(drafts.deletedAt), isNull(projects.deletedAt), archiveCondition(config));
   const [[{ total }], rows] = await Promise.all([
     db.select({ total: count() }).from(drafts).innerJoin(projects, eq(drafts.projectId, projects.id)).where(filter),
-    db.select({ draft: drafts, project: projects, version: versions, versionNumber: versionOrdinal() }).from(drafts)
+    db.select({ draft: prefixed(drafts, "d"), project: prefixed(projects, "p"), version: versions, versionNumber: versionOrdinal() }).from(drafts)
       .innerJoin(projects, eq(drafts.projectId, projects.id)).leftJoin(versions, eq(versions.id, drafts.currentVersionId))
       .where(filter).orderBy(desc(drafts.updatedAt), drafts.id).limit(listLimit).offset(offset),
   ]);

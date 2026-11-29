@@ -5,11 +5,13 @@ description: Publish private HTML, media, and folders for review. Collect struct
 
 # AgentDraft
 
-When you make something a person should see or respond to, publish it as a draft and send the share URL. Your connection supplies the credentials for the CLI.
+When you make something a person should see or respond to, publish it as a draft and send the share URL.
+
+## The CLI
+
+The CLI is `{{AGENTDRAFT_CLI}}`. It needs Node 18 or newer and sits in this skill's folder next to `credentials.json`, which holds your agent key and is excluded by the folder's `.gitignore`. The examples below write the command as `agentdraft`; run it by that full path. Use `agentdraft whoami` to see which site and key name it is using, and `agentdraft update` to fetch the latest CLI and skill from the site.
 
 ## Publish
-
-The owner’s one-use setup prompt installs the Node 18+ CLI and runs `agentdraft connect` to save your connection. Use `agentdraft whoami` to see which site and key name the CLI is using.
 
 ```sh
 agentdraft publish ./report.html --title "Quarterly report"
@@ -20,7 +22,7 @@ agentdraft project new "Video edits" --password-file ./draft-password
 
 A folder needs a root `index.html`. Use relative paths for its assets and pages. Republishing replaces the folder at the same share URL. Inspect the returned status before sharing. Password access can be inherited from a project. Share the unlock URL with its intended viewers, and retain the stable share URL for later use.
 
-Use the agent ID from the owner’s setup prompt. The CLI installs the skill in that harness’s user skill directory. GitLab Duo CLI needs `--enable-global-skills true` at startup to discover it. For `other`, add the printed line to the agent’s instructions.
+The owner’s one-use setup prompt runs the installer with the agent ID of your harness, which places this folder in that harness’s user skill directory. GitLab Duo CLI needs `--enable-global-skills true` at startup to discover it. For `other`, add the printed line to the agent’s instructions.
 
 For folder publishes, review the CLI’s file count, total bytes, and largest files. Use a root `.agentdraftignore` to exclude paths. The file accepts one glob per line, `#` comments, and `!` to re-include a match. Use `*` and `?` within a path component, `**` across folders, and a trailing slash for a directory. A leading slash anchors a pattern at the folder root. Later rules win.
 

@@ -3,6 +3,7 @@ import { and, eq, isNull } from "drizzle-orm";
 import { db } from "edgespark";
 import { missing, invalid } from "./http";
 import { randomSlug } from "./random";
+import { prefixed } from "./joinFields";
 
 export async function inbox() {
   const [existing] = await db.select().from(projects).where(eq(projects.id, "inbox"));
@@ -29,7 +30,7 @@ export async function findProject(slug: string) {
 }
 
 export async function findDraft(slug: string, includeDeleted = false) {
-  const [row] = await db.select({ draft: drafts, project: projects }).from(drafts)
+  const [row] = await db.select({ draft: prefixed(drafts, "d"), project: prefixed(projects, "p") }).from(drafts)
     .innerJoin(projects, eq(drafts.projectId, projects.id))
     .where(and(eq(drafts.slug, slug), includeDeleted ? undefined : isNull(drafts.deletedAt),
       includeDeleted ? undefined : isNull(projects.deletedAt)));

@@ -67,9 +67,8 @@ function normalizedCode(value: unknown) {
 function setupPrompt(origin: string, code: string, agent: Agent) {
   return [
     "Set up AgentDraft so you can publish things for me to look at.",
-    "1. Run: curl -fsSL '" + origin + "/install.sh' | sh -s -- '" + origin + "'",
-    '2. Run: "$HOME/.agentdraft/bin/agentdraft" connect ' + code + " --agent " + agent + " --base '" + origin + "'",
-    "3. Read the skill it installed. From now on, when you make something for me to look at, publish it with agentdraft publish and send me the link it prints.",
+    "1. Run: curl -fsSL '" + origin + "/install.sh' | sh -s -- '" + origin + "' " + code + " " + agent,
+    "2. Read the skill it installed. From now on, when you make something for me to look at, publish it with the AgentDraft CLI the skill names and send me the link it prints.",
     "The code works once, for 15 minutes.",
   ].join("\n");
 }

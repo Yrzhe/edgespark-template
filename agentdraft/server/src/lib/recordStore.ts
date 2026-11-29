@@ -9,6 +9,7 @@ import { hashKey } from "./keys";
 import { randomSlug } from "./random";
 import { versionCollections, viewerFileTypes } from "./collections";
 import type { DraftState } from "./state";
+import { aliased } from "./joinFields";
 
 type RecordRow = typeof records.$inferSelect & { fileType?: string | null };
 type Author = Pick<RecordRow, "authorKind" | "authorName" | "viewerId">;
@@ -170,7 +171,7 @@ export async function recentActivity() {
   const rows = await db.select({
     slug: drafts.slug,
     title: drafts.title,
-    project: { slug: projects.slug, title: projects.title },
+    project: { slug: aliased(projects.slug, "project_slug"), title: aliased(projects.title, "project_title") },
     newCount, lastAt,
     total: sql<number>`sum(count(*)) over ()`,
   }).from(records).innerJoin(drafts, eq(drafts.id, records.draftId))

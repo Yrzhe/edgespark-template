@@ -8,10 +8,15 @@ All notable changes to this template are documented here. Format: [Keep a Change
 - Share image (`/og.png`, 1200×630) with `summary_large_image` cards, and an iOS home-screen icon.
 
 ### Changed
+- Agent setup is one installer command: `install.sh` takes the origin, setup code and agent ID, and puts the CLI (`agentdraft.mjs`), `SKILL.md` and a 0600 `credentials.json` together in the harness's skill folder, with a `.gitignore` that keeps the key out of synced skill repositories. The installed skill names the CLI's full path. `~/.agentdraft` and the `~/.local/bin` link are no longer used; `agentdraft update` refreshes the CLI and skill in place and replaces `agentdraft skill install`.
 - App icon is the Typing A mark (an A whose crossbar is a text cursor), used for the favicon, the wordmark and the viewer pages.
 - Website privacy section: one responsive lock illustration that fills the content column at every width, and six equal-height feature tiles with small product demos (three-column grid on desktop; on phones an edge-to-edge row that loops automatically, stops while touched and stays still under reduced motion).
 - The harness marquee plays without a visible pause control; it still pauses on hover and renders statically under reduced motion.
 - TRAE is listed once as "TRAE"; the CLI installs to `~/.trae-cn` as well when that directory exists.
+
+### Fixed
+- Publishing, viewer collections, draft and archive lists, the activity feed and draft file serving on production: joined database reads now give every column a unique name, because the production database returns rows keyed by column name and same-named columns overwrote each other.
+- Sign-up closes once the owner account exists.
 
 ## [0.1.0] - 2026-11-29
 

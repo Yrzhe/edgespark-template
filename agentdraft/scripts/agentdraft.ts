@@ -5,6 +5,7 @@ import { createReadStream, type ReadStream } from "node:fs";
 import { mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { homedir, hostname } from "node:os";
 import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 
 type LocalFile = { path: string; hash: string; size: number; body: () => ReadStream | Buffer };
 type Project = { slug: string; url: string; unlock_url?: string; access: string };
@@ -17,11 +18,10 @@ type Pending = {
 };
 
 const help = `AgentDraft CLI (Node 18+)
-  agentdraft connect <code> --agent <id>
+  agentdraft connect <code> --agent <id> --base <origin>
   agentdraft whoami
+  agentdraft update
   agentdraft logout
-  agentdraft skill install --agent <id>
-
 
   agentdraft publish <file-or-folder> [--title <title>] [--project <slug>]
   agentdraft publish <file-or-folder> --draft <slug>
@@ -248,8 +248,10 @@ function expiryFlag(value: string | undefined) {
 }
 
 type Credentials = { base_url: string; key: string; key_name: string };
-const appDirectory = join(homedir(), ".agentdraft");
-const configPath = join(appDirectory, "config.json");
+// The CLI lives in the harness skill folder next to SKILL.md and its credentials.
+const installedDirectory = dirname(fileURLToPath(import.meta.url));
+const credentialsPath = join(installedDirectory, "credentials.json");
+const cliPlaceholder = "{{AGENTDRAFT_CLI}}";
 const skillPaths: Record<string, string> = {
   amp: ".config/amp/skills/agentdraft/SKILL.md",
   antigravity: ".gemini/config/skills/agentdraft/SKILL.md",
@@ -305,7 +307,7 @@ async function optionalFile(path: string) {
 }
 
 async function localConfig(): Promise<Credentials | undefined> {
-  const text = await optionalFile(configPath);
+  const text = await optionalFile(credentialsPath);
   if (!text) return undefined;
   const saved: Partial<Credentials> = JSON.parse(text);
   if (typeof saved.key !== "string" || !saved.key.startsWith("esk_") ||
@@ -346,35 +348,42 @@ function selectedAgent(flags: Map<string, string>) {
   return agent;
 }
 
-async function installSkill(address: string, agent: string) {
-  const url = new URL("/api/public/agentdraft-skill.md", address);
-  const response = await retryRequest(() => fetch(url, { redirect: "error" }));
-  if (!response.ok) throw new Error("Skill download returned " + response.status + ".");
-  const skill = await response.text();
-  if (!skill.startsWith("---\n") || !/^name: agentdraft$/m.test(skill)) {
-    throw new Error("The site did not return an AgentDraft skill.");
-  }
-  const path = join(homedir(), skillPaths[agent]);
-  const destinations = [path];
+async function download(address: string, path: string, valid: (text: string) => boolean, label: string) {
+  const response = await retryRequest(() => fetch(new URL(path, address), { redirect: "error" }));
+  if (!response.ok) throw new Error(label + " download returned " + response.status + ".");
+  const text = await response.text();
+  if (!valid(text)) throw new Error("The site did not return the AgentDraft " + label.toLowerCase() + ".");
+  return text;
+}
+
+const downloadSkill = (address: string) => download(address, "/api/public/agentdraft-skill.md",
+  text => text.startsWith("---\n") && /^name: agentdraft$/m.test(text) && text.includes(cliPlaceholder), "Skill");
+const downloadCli = (address: string) => download(address, "/api/public/agentdraft.mjs",
+  text => text.startsWith("#!/usr/bin/env node\n"), "CLI");
+
+async function skillDirectories(agent: string) {
+  const directories = [dirname(join(homedir(), skillPaths[agent]))];
   if (agent === "trae") {
     const traeChinaHome = join(homedir(), ".trae-cn");
     const directory = await stat(traeChinaHome).catch((error: NodeJS.ErrnoException) => {
       if (error.code !== "ENOENT") throw error;
     });
-    if (directory?.isDirectory()) destinations.push(join(traeChinaHome, "skills", "agentdraft", "SKILL.md"));
+    if (directory?.isDirectory()) directories.push(join(traeChinaHome, "skills", "agentdraft"));
   }
-  for (const destination of destinations) {
-    await atomicWrite(destination, skill, 0o644);
-    console.log("Installed AgentDraft skill at " + destination);
-  }
-  if (agent === "other") console.log("Add to your agent instructions: Read the AgentDraft skill at " + path + ".");
-  if (agent === "gitlab-duo") console.log("Start GitLab Duo CLI with --enable-global-skills true to discover this skill.");
+  return directories;
+}
+
+async function installFiles(directory: string, cli: string, skill: string) {
+  const cliPath = join(directory, "agentdraft.mjs");
+  await atomicWrite(cliPath, cli, 0o755);
+  await atomicWrite(join(directory, "SKILL.md"), skill.replaceAll(cliPlaceholder, cliPath), 0o644);
 }
 
 async function connect(code: string, flags: Map<string, string>) {
   const agent = selectedAgent(flags);
-  const address = origin(flags.get("base") ?? process.env.AGENTDRAFT_BASE_URL ??
-    (await optionalFile(join(appDirectory, "site")))?.trim() ?? (await localConfig())?.base_url);
+  const address = origin(flags.get("base") ?? process.env.AGENTDRAFT_BASE_URL ?? (await localConfig())?.base_url);
+  // Fetch everything first so a failed download never spends the single-use code.
+  const [cli, skill] = await Promise.all([readFile(fileURLToPath(import.meta.url), "utf8"), downloadSkill(address)]);
   const payload = JSON.stringify({ code, agent, machine: flags.get("machine") ?? hostname().split(".")[0] });
   const url = new URL("/api/public/connect", address);
   const response = await retryRequest(() => fetch(url, {
@@ -387,16 +396,19 @@ async function connect(code: string, flags: Map<string, string>) {
     typeof result.key !== "string" || !result.key.startsWith("esk_")) {
     throw new Error("The site returned an invalid connection.");
   }
-  await atomicWrite(configPath, JSON.stringify({
-    base_url: address, key: result.key, key_name: result.key_name,
-  }, null, 2) + "\n", 0o600);
+  const saved = JSON.stringify({ base_url: address, key: result.key, key_name: result.key_name }, null, 2) + "\n";
   console.log("Connected to " + address + " as " + result.key_name);
-  try {
-    await installSkill(address, agent);
-  } catch (error) {
-    console.error("Connection is saved. Retry with agentdraft skill install --agent " + agent + ".");
-    throw error;
+  for (const directory of await skillDirectories(agent)) {
+    // The ignore rule lands before the key so a synced skills repository never sees it unignored.
+    await atomicWrite(join(directory, ".gitignore"), "credentials.json\n", 0o644);
+    await atomicWrite(join(directory, "credentials.json"), saved, 0o600);
+    await installFiles(directory, cli, skill);
+    console.log("Installed AgentDraft at " + directory);
   }
+  if (agent === "other") {
+    console.log("Add to your agent instructions: Read the AgentDraft skill at " + join(homedir(), skillPaths.other) + ".");
+  }
+  if (agent === "gitlab-duo") console.log("Start GitLab Duo CLI with --enable-global-skills true to discover this skill.");
 }
 
 async function run() {
@@ -408,17 +420,17 @@ async function run() {
   const { positional: [command, first, second, third, fourth], flags, includes, json } = parseArguments(args);
   if (command === "connect" && first) return await connect(first, flags);
   if (command === "logout") {
-    await rm(configPath, { force: true });
+    await rm(credentialsPath, { force: true });
     console.log("Removed the local AgentDraft connection.");
     return;
   }
-  if (command === "skill" && first === "install") {
-    const agent = selectedAgent(flags);
-    const address = origin(flags.get("base") ?? process.env.AGENTDRAFT_BASE_URL ??
-      (await localConfig())?.base_url ?? (await optionalFile(join(appDirectory, "site")))?.trim());
-    return await installSkill(address, agent);
-  }
   const { base_url, key, key_name } = await credentials(flags);
+  if (command === "update") {
+    const [cli, skill] = await Promise.all([downloadCli(base_url), downloadSkill(base_url)]);
+    await installFiles(installedDirectory, cli, skill);
+    console.log("Updated AgentDraft at " + installedDirectory);
+    return;
+  }
   if (command === "whoami") {
     console.log(json ? JSON.stringify({ base_url, key_name }) : key_name + " at " + base_url);
     return;

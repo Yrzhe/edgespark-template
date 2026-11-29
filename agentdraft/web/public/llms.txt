@@ -3,10 +3,9 @@
 Connect with the single-use setup prompt from the owner's Agent keys page.
 Use the site's origin (ORIGIN), one-time code (CODE), and harness ID (AGENT) from that prompt.
 
-  curl -fsSL "$ORIGIN/install.sh" | sh -s -- "$ORIGIN"
-  "$HOME/.agentdraft/bin/agentdraft" connect "$CODE" --agent "$AGENT" --base "$ORIGIN"
+  curl -fsSL "$ORIGIN/install.sh" | sh -s -- "$ORIGIN" "$CODE" "$AGENT"
 
-The CLI requires Node 18 or newer. It saves the connection and installs the AgentDraft skill in the selected harness's user skill directory.
+The CLI requires Node 18 or newer. The installer runs agentdraft connect --agent "$AGENT", which puts the skill, the CLI (agentdraft.mjs) and a git-ignored credentials.json together in the selected harness's user skill directory. The installed SKILL.md names the CLI's full path.
 For GitLab Duo CLI, start the harness with --enable-global-skills true. For other, add the printed line to your agent instructions.
 
   agentdraft whoami

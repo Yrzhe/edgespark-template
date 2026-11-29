@@ -14,47 +14,25 @@ try {
       (url.protocol !== "https:" && !(url.protocol === "http:" && loopback))) throw Error();
   process.stdout.write(url.origin);
 } catch {
-  console.error("Pass the AgentDraft site origin to the installer with sh -s -- ORIGIN.");
+  console.error("Pass the AgentDraft site origin to the installer with sh -s -- ORIGIN CODE AGENT.");
   process.exit(1);
 }
 ' "${1:-}")
+code=${2:-}
+agent=${3:-}
+if [ -z "$code" ] || [ -z "$agent" ]; then
+  printf '%s\n' 'Pass the setup code and agent ID from the AgentDraft setup prompt: sh -s -- ORIGIN CODE AGENT.' >&2
+  exit 1
+fi
 
-umask 077
-root="$HOME/.agentdraft"
-bin="$root/bin"
-mkdir -p "$bin"
-download=$(mktemp "$bin/agentdraft.XXXXXX")
-site=$(mktemp "$root/site.XXXXXX")
-module=$(mktemp "$bin/package.XXXXXX")
-trap 'for temp in "$download" "$site" "$module"; do if [ -f "$temp" ]; then unlink "$temp"; fi; done' EXIT
+# The CLI installs itself, its credentials and the skill into the harness skill folder.
+work=$(mktemp -d "${TMPDIR:-/tmp}/agentdraft.XXXXXX")
+trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
-
-curl -fsS "$origin/api/public/agentdraft.mjs" -o "$download"
-if [ "$(head -n 1 "$download")" != '#!/usr/bin/env node' ]; then
+cli="$work/agentdraft.mjs"
+curl -fsS "$origin/api/public/agentdraft.mjs" -o "$cli"
+if [ "$(head -n 1 "$cli")" != '#!/usr/bin/env node' ]; then
   printf '%s\n' 'The site did not return the AgentDraft CLI.' >&2
   exit 1
 fi
-printf '%s\n' '{"type":"module"}' > "$module"
-printf '%s\n' "$origin" > "$site"
-chmod 755 "$download"
-mv "$module" "$bin/package.json"
-mv "$download" "$bin/agentdraft"
-mv "$site" "$root/site"
-
-local_bin="$HOME/.local/bin"
-case ":${PATH:-}:" in
-  *":$local_bin:"*)
-    mkdir -p "$local_bin"
-    if [ -L "$local_bin/agentdraft" ] && [ "$(readlink "$local_bin/agentdraft")" = "$bin/agentdraft" ]; then
-      printf '%s\n' 'AgentDraft updated.'
-    elif [ ! -e "$local_bin/agentdraft" ] && [ ! -L "$local_bin/agentdraft" ]; then
-      ln -s "$bin/agentdraft" "$local_bin/agentdraft"
-      printf '%s\n' 'AgentDraft installed.'
-    else
-      printf '%s\n' 'AgentDraft installed. Add to PATH: export PATH="$HOME/.agentdraft/bin:$PATH"'
-    fi
-    ;;
-  *)
-    printf '%s\n' 'AgentDraft installed. Add to PATH: export PATH="$HOME/.agentdraft/bin:$PATH"'
-    ;;
-esac
+node "$cli" connect "$code" --agent "$agent" --base "$origin"

@@ -8,6 +8,7 @@ import { invalid, missing, RequestError } from "./http";
 import { normalizeSitePath } from "./pathNormalize";
 import { randomSlug } from "./random";
 import type { DraftState } from "./state";
+import { prefixed } from "./joinFields";
 
 export const directDownloadThreshold = 8 * 1024 * 1024;
 const maxUpload = 5 * 1024 ** 3;
@@ -111,7 +112,7 @@ export async function startDeploy(
   const deployId = requestId ?? randomSlug();
   const replay = async () => {
     if (!requestId) return;
-    const [stored] = await db.select({ draft: drafts, version: versions }).from(versions)
+    const [stored] = await db.select({ draft: prefixed(drafts, "d"), version: prefixed(versions, "v") }).from(versions)
       .innerJoin(drafts, eq(drafts.id, versions.draftId))
       .where(and(eq(versions.id, deployId), eq(drafts.id, draft.id), isNull(drafts.deletedAt)));
     if (!stored) return;
@@ -188,7 +189,7 @@ export async function refreshDeployUploads(state: Pick<DraftState, "draft">, dep
   if (version.status !== "building" || remaining <= 0) {
     throw new RequestError(409, "deploy_closed", "This deploy no longer accepts uploads.");
   }
-  const entries = await db.select({ file: files, blob: blobs, stored: blobObjects }).from(files)
+  const entries = await db.select({ file: prefixed(files, "f"), blob: prefixed(blobs, "b"), stored: blobObjects }).from(files)
     .innerJoin(blobs, eq(blobs.id, files.blobId)).leftJoin(blobObjects, eq(blobObjects.id, blobs.objectId))
     .where(eq(files.versionId, deployId));
   const groups = new Map<string, (typeof entries)[number]>();
@@ -229,7 +230,7 @@ export async function finalizeDeploy(state: DraftState, deployId: string) {
   if (version.createdAt + finalizeTtlMs < Date.now()) {
     throw new RequestError(409, "upload_expired", "Start a new deploy to obtain fresh upload URLs.");
   }
-  const entries = await db.select({ file: files, blob: blobs, stored: blobObjects }).from(files)
+  const entries = await db.select({ file: prefixed(files, "f"), blob: prefixed(blobs, "b"), stored: blobObjects }).from(files)
     .innerJoin(blobs, eq(files.blobId, blobs.id)).leftJoin(blobObjects, eq(blobObjects.id, blobs.objectId))
     .where(eq(files.versionId, deployId))
     .orderBy(sql`files.rowid`);
@@ -324,7 +325,7 @@ export async function finalizeDeploy(state: DraftState, deployId: string) {
 }
 
 export async function cleanupDraft(draftId: string) {
-  const entries = await db.select({ blob: blobs, stored: blobObjects }).from(blobs)
+  const entries = await db.select({ blob: prefixed(blobs, "b"), stored: blobObjects }).from(blobs)
     .innerJoin(versions, eq(blobs.versionId, versions.id))
     .leftJoin(blobObjects, eq(blobs.objectId, blobObjects.id)).where(eq(versions.draftId, draftId));
   await cleanupDeployObjects(entries);
@@ -347,7 +348,7 @@ export async function sweepAbandonedDeploys(draftId: string) {
   const rows = await db.select({ id: versions.id }).from(versions).where(stale).limit(30);
   if (!rows.length) return;
   const ids = rows.map(row => row.id);
-  const entries = await db.select({ blob: blobs, stored: blobObjects }).from(blobs)
+  const entries = await db.select({ blob: prefixed(blobs, "b"), stored: blobObjects }).from(blobs)
     .leftJoin(blobObjects, eq(blobs.objectId, blobObjects.id)).where(inArray(blobs.versionId, ids));
   await cleanupDeployObjects(entries);
   await db.delete(versions).where(and(stale, inArray(versions.id, ids)));
