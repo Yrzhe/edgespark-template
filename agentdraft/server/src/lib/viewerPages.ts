@@ -12,6 +12,7 @@ const eye = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" 
 
 export function systemPage(title: string, content: string, variant = "message") {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} · AgentDraft</title>
+<link rel="icon" href="/agentdraft.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap">
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:#fff;color:#1e2620;font:15px/1.45 'Albert Sans',sans-serif}
