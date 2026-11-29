@@ -9,7 +9,7 @@ All notable changes to this template are documented here. Format: [Keep a Change
 
 ### Changed
 - App icon is the Typing A mark (an A whose crossbar is a text cursor), used for the favicon, the wordmark and the viewer pages.
-- Website privacy section: one responsive lock illustration that fills the content column at every width, and six feature tiles with small product demos (three-column grid on desktop, swipe row on phones).
+- Website privacy section: one responsive lock illustration that fills the content column at every width, and six equal-height feature tiles with small product demos (three-column grid on desktop; on phones an edge-to-edge row that loops automatically, stops while touched and stays still under reduced motion).
 - The harness marquee plays without a visible pause control; it still pauses on hover and renders statically under reduced motion.
 - TRAE is listed once as "TRAE"; the CLI installs to `~/.trae-cn` as well when that directory exists.
 

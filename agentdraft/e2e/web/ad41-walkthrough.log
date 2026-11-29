@@ -1,0 +1,13 @@
+2026-11-29T13:18:45.216Z
+1440px: 261px tiles and 150px divider offsets, document scroll width 1440px
+1024px: 261px tiles and 150px divider offsets, document scroll width 1024px
+430px: 267px tiles and 136px divider offsets, document scroll width 430px
+390px: 267px tiles and 136px divider offsets, document scroll width 390px
+390px: autoplay advanced at 35.8 px/s over two seconds
+390px: autoplay recycled the 1896px tile set with 1px of forward travel across the seam
+390px: a held touch froze autoplay for 2.15s and playback resumed 2053ms after release
+390px: a held mouse pointer also froze autoplay
+390px: native touch swipes wrapped in both directions
+390px: autoplay suspends off-screen and on the simulated hidden-tab signal, then resumes when visible
+390px: reduced motion has six tiles, native swipe snapping, and no autoplay
+360px: 267px tiles and 136px divider offsets, document scroll width 360px

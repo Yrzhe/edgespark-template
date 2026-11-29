@@ -52,19 +52,20 @@
   background: var(--accent); color: var(--site-ink); border-radius: 50%;
 }
 
-.privacy-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.privacy-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 20px; }
 .privacy-tile {
   --privacy-tile-divider: var(--site-line);
+  display: flex; flex-direction: column;
   min-width: 0; overflow: clip; border-radius: 20px; background: var(--sand);
 }
 .privacy-tile[data-tile=unlock] { --privacy-tile-divider: #c9ebd6; background: #e3f7ea; }
-.privacy-tile-copy { display: grid; gap: 6px; border-top: 1px solid var(--privacy-tile-divider); padding: 18px 24px 24px; }
+.privacy-tile-copy { display: flex; flex: 1; flex-direction: column; gap: 6px; border-top: 1px solid var(--privacy-tile-divider); padding: 18px 24px 24px; }
 .privacy-tile-copy h3 { font-size: 17px; line-height: 22px; font-weight: 600; }
 .privacy-tile-copy p { color: var(--site-muted); font-size: 14px; line-height: 20px; }
 .privacy-tile[data-tile=unlock] .privacy-tile-copy p { color: #4e5a53; }
 
 .privacy-demo {
-  display: flex; flex-direction: column; justify-content: center; gap: 8px; height: 150px;
+  display: flex; flex-direction: column; flex-shrink: 0; justify-content: center; gap: 8px; height: 150px;
   padding-inline: 28px; white-space: nowrap; font-size: 13px; line-height: 16px;
 }
 .privacy-demo svg { flex-shrink: 0; }
@@ -144,10 +145,11 @@
   .privacy-lock-card { top: 18px; left: 16px; width: min(250px, calc(100% - 32px)); }
   .privacy-lock-link { inset: auto 32px 18px auto; }
   .privacy-tiles {
-    display: flex; align-items: start; gap: 12px; margin-inline-end: calc(-1 * var(--gutter)); padding: 8px var(--gutter) 0 0;
+    display: flex; align-items: stretch; gap: 12px; margin-inline-end: calc(-1 * var(--gutter)); padding: 8px var(--gutter) 0 0;
     overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
   }
   .privacy-tiles::-webkit-scrollbar { display: none; }
+  .privacy-tiles[data-looping=true] { scroll-snap-type: none; margin-inline-start: calc(-1 * var(--gutter)); }
   .site .privacy-tiles[tabindex]:focus-visible { outline-offset: -2px; }
   .privacy-tile { flex: 0 0 304px; scroll-snap-align: start; }
   .privacy-demo { height: 136px; }

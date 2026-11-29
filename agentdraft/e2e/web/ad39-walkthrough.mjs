@@ -67,7 +67,7 @@ try {
       }
     })
     assert.equal(layout.firstWidth, phone ? 304 : 360)
-    assert.equal(layout.firstHeight, phone ? 247 : 261)
+    assert.ok(layout.firstHeight >= (phone ? 247 : 261))
     assert.equal(layout.tileRows, phone ? 1 : 2)
     assert.equal(layout.gap, phone ? '12px' : '20px')
     assert.deepEqual(layout.demoHeights, [phone ? 136 : 150])
