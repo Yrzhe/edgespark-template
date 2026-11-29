@@ -42,11 +42,17 @@ try {
   await mint('claude-code', 403, key);
   const retiredAgent = ['gemini', 'cli'].join('-');
   const unsupportedAgent = await (await mint('unknown-agent', 400)).json();
-  assert.deepEqual(await (await mint(retiredAgent, 400)).json(), unsupportedAgent);
-  const unsupportedInstall = spawnSync(cli, ['skill', 'install', '--agent', retiredAgent], { encoding: 'utf8', env });
+  const tryInstall = agent => spawnSync(cli, ['skill', 'install', '--agent', agent], { encoding: 'utf8', env });
+  const unsupportedInstall = tryInstall('unknown-agent');
   assert.equal(unsupportedInstall.status, 1);
   assert.match(unsupportedInstall.stderr, /--agent must be one of/);
-  console.log('AD-34 The retired agent ID receives the standard unknown-agent error from the server and CLI.');
+  for (const agent of [retiredAgent, 'trae-cn']) {
+    assert.deepEqual(await (await mint(agent, 400)).json(), unsupportedAgent);
+    const retiredInstall = tryInstall(agent);
+    assert.equal(retiredInstall.status, 1);
+    assert.equal(retiredInstall.stderr, unsupportedInstall.stderr);
+  }
+  console.log('AD-34 and AD-38 Retired IDs receive the standard unknown-agent error from the server and CLI.');
   const expired = await (await mint('claude-code')).json();
   const fresh = await (await mint('claude-code')).json();
   assert.match(fresh.code, /^[A-Z0-9]{4}(?:-[A-Z0-9]{4}){2}$/);
@@ -103,7 +109,6 @@ try {
     'qwen-code': '.qwen/skills/agentdraft/SKILL.md',
     'rovo-dev': '.rovodev/skills/agentdraft/SKILL.md',
     trae: '.trae/skills/agentdraft/SKILL.md',
-    'trae-cn': '.trae-cn/skills/agentdraft/SKILL.md',
     warp: '.agents/skills/agentdraft/SKILL.md',
     workbuddy: '.workbuddy/skills/agentdraft/SKILL.md',
     zed: '.agents/skills/agentdraft/SKILL.md',
@@ -121,11 +126,23 @@ try {
   }
   console.log('AD-35 Verified all ' + Object.keys(targets).length + ' skill install targets in a temporary HOME.');
 
-  for (const agent of ['amp', 'antigravity', 'codebuddy', 'deepseek', 'openclaw', 'opencode', 'workbuddy']) {
+  const traeHome = join(home, '.trae-cn');
+  const primaryTraeSkill = join(home, targets.trae);
+  const secondaryTraeSkill = join(traeHome, 'skills', 'agentdraft', 'SKILL.md');
+  assert.throws(() => statSync(traeHome), { code: 'ENOENT' });
+  mkdirSync(traeHome);
+  writeFileSync(primaryTraeSkill, 'Outdated skill');
+  const traeInstall = invoke('skill', 'install', '--agent', 'trae').trim().split('\n');
+  assert.deepEqual(traeInstall, [primaryTraeSkill, secondaryTraeSkill].map(path => 'Installed AgentDraft skill at ' + path));
+  assert.equal(readFileSync(primaryTraeSkill, 'utf8'), skill);
+  assert.equal(readFileSync(secondaryTraeSkill, 'utf8'), skill);
+  console.log('AD-38 TRAE installed into its primary home and added the second path only after that home existed.');
+
+  for (const agent of ['amp', 'antigravity', 'codebuddy', 'deepseek', 'openclaw', 'opencode', 'trae', 'workbuddy']) {
     const setup = await (await mint(agent)).json();
     assert(setup.prompt.includes('--agent ' + agent + ' '), 'Setup prompt uses the wrong agent ID.');
   }
-  console.log('AD-35 Setup prompts preserved IDs for all seven sampled harnesses.');
+  console.log('Setup prompts preserved IDs for all eight sampled harnesses.');
 
   const folder = join(home, 'draft');
   mkdirSync(folder);

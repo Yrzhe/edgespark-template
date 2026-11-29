@@ -1,7 +1,8 @@
 Root and worker llms.txt match byte for byte and document harness selection.
-AD-34 The retired agent ID receives the standard unknown-agent error from the server and CLI.
-AD-35 Verified all 33 skill install targets in a temporary HOME.
-AD-35 Setup prompts preserved IDs for all seven sampled harnesses.
+AD-34 and AD-38 Retired IDs receive the standard unknown-agent error from the server and CLI.
+AD-35 Verified all 32 skill install targets in a temporary HOME.
+AD-38 TRAE installed into its primary home and added the second path only after that home existed.
+Setup prompts preserved IDs for all eight sampled harnesses.
 AD-29 Installer, 0600 credentials, official skill locations, whoami, publish, and logout passed on Node v18.20.8.
 AD-29 Redemption rate limit applies to an entire IPv6 /64.
 AD-29 Status polling, atomic single-use redemption, unique key naming, and uniform 404 passed.

@@ -1,6 +1,7 @@
-2026-11-29T11:59:16.844Z
+2026-11-29T12:29:13.393Z
+A saved TRAE China preference selects the unified TRAE entry after reload
 D0: intercepted empty Inbox reads, then opened search and selected OpenClaw in the first-run card
-1440px: six logo chips, 33 options with Other last, keyboard filtering and selection, and DeepSeek Harness still selected after reload
+1440px: six logo chips, 32 options with one TRAE and Other last, keyboard search, and DeepSeek Harness still selected after reload
 1440px: live setup prompt includes --agent deepseek
 1440px: copied the live prompt, verified masking and reveal, observed real pending and connected reads, and saw the new key without reload
 1440px: expired-state screenshot uses one intercepted GET status read

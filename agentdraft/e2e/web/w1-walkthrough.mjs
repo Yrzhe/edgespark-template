@@ -51,44 +51,45 @@ async function repositoryTab(page, link) {
 async function verifyHero(page, width) {
   const marquee = page.locator('.site-hero-agents')
   const track = marquee.locator('.site-agent-track')
-  const pause = marquee.getByRole('button', { name: 'Pause logo scrolling' })
   const list = page.getByRole('list', { name: 'Supported agents' })
   assert.equal(await list.count(), 1)
   assert.equal(await marquee.getByRole('list').count(), 1)
+  assert.equal(await marquee.getByRole('button').count(), 0)
   const names = await list.getByRole('listitem').allTextContents()
   for (const name of ['Claude Code', 'Codex', 'Antigravity', 'Cursor']) assert.ok(names.includes(name))
+  assert.deepEqual(names.filter(name => name.startsWith('TRAE')), ['TRAE'])
   assert.deepEqual(await marquee.locator('ul[aria-hidden=true] li').allTextContents(), names)
   assert.ok(await list.locator('img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0)))
 
-  const rate = await track.evaluate(element => {
-    const style = getComputedStyle(element)
-    const duration = parseFloat(style.animationDuration)
-    return element.firstElementChild.getBoundingClientRect().width / duration
+  const bounds = await marquee.boundingBox()
+  assert.ok(Math.abs(bounds.x + bounds.width / 2 - width / 2) < 1, 'The marquee is centered in the viewport')
+  const { rate, seam, cycleWidth } = await track.evaluate(element => {
+    const [first, repeat] = element.children
+    const cycleWidth = first.getBoundingClientRect().width
+    const animation = element.getAnimations()[0]
+    const duration = animation.effect.getTiming().duration
+    const time = animation.currentTime
+    animation.currentTime = duration - 1
+    const before = repeat.getBoundingClientRect().left
+    animation.currentTime = duration + 1
+    const after = first.getBoundingClientRect().left
+    animation.currentTime = time
+    return { rate: cycleWidth * 1000 / duration, seam: Math.abs(before - after), cycleWidth }
   })
   assert.ok(rate >= 30 && rate <= 40, `Expected 30–40 px/s, measured ${rate}`)
+  assert.ok(seam < 0.1 && cycleWidth >= bounds.width, `Expected a continuous marquee, measured seam ${seam}px`)
   assert.equal(await track.evaluate(element => getComputedStyle(element).animationIterationCount), 'infinite')
   assert.equal(await track.evaluate(element => getComputedStyle(element).animationTimingFunction), 'linear')
-  assert.notEqual(await marquee.locator('.site-agent-window').evaluate(element => getComputedStyle(element).maskImage), 'none')
+  assert.notEqual(await marquee.evaluate(element => getComputedStyle(element).maskImage), 'none')
 
   if (width === 1440) {
     const playState = () => track.evaluate(element => getComputedStyle(element).animationPlayState)
+    assert.equal(await playState(), 'running')
     await marquee.hover()
     assert.equal(await playState(), 'paused')
     await page.mouse.move(0, 0)
     assert.equal(await playState(), 'running')
-    await page.getByRole('banner').getByRole('link', { name: 'Deploy your own' }).focus()
-    await page.keyboard.press('Tab')
-    assert.ok(await pause.evaluate(button => button === document.activeElement))
-    assert.equal(await playState(), 'paused')
-    await page.keyboard.press('Space')
-    assert.equal(await pause.getAttribute('aria-pressed'), 'true')
-    await page.keyboard.press('Tab')
-    assert.equal(await playState(), 'paused')
-    await pause.press('Space')
-    await page.keyboard.press('Tab')
-    assert.equal(await playState(), 'running')
-    await page.evaluate(() => document.activeElement.blur())
-    check('1440px: hovering or tabbing into the marquee pauses it, and the pause button keeps it stopped after focus leaves')
+    check('1440px: the marquee autoplays, pauses on hover, and resumes when the pointer leaves')
   } else {
     const bounds = await page.locator('.site-hero-actions a').evaluateAll(links => links.map(link => {
       const { top, left, right, width, height } = link.getBoundingClientRect()
@@ -107,12 +108,11 @@ async function verifyHero(page, width) {
     check(`${width}px: both hero links fit side by side with equal width, 16px gutters and at least 44px height`)
   }
 
-  await page.screenshot({ path: here + `ad36-hero-${width}.png`, animations: 'disabled' })
-  check(`${width}px: faded marquee, ${Math.round(rate)} px/s, one accessible logo list, and no horizontal overflow`)
+  if (width !== 360) await page.screenshot({ path: here + `ad38-hero-${width}.png`, animations: 'disabled' })
+  check(`${width}px: centered marquee, ${Math.round(rate)} px/s, ${seam.toFixed(3)}px loop seam, and no horizontal overflow`)
 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   assert.equal(await track.evaluate(element => getComputedStyle(element).animationName), 'none')
-  assert.equal(await pause.isVisible(), false)
   assert.equal(await marquee.locator('ul[aria-hidden=true]').isVisible(), false)
   assert.equal(await list.evaluate(element => getComputedStyle(element).flexWrap), 'wrap')
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)

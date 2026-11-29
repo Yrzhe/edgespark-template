@@ -29,7 +29,6 @@ export const agentHarnesses = [
   { id: 'qwen-code', label: 'Qwen Code', asset: 'qwen-color.svg' },
   { id: 'rovo-dev', label: 'Rovo Dev', asset: null },
   { id: 'trae', label: 'TRAE', asset: 'trae-color.svg' },
-  { id: 'trae-cn', label: 'TRAE 中国版', asset: 'trae-color.svg' },
   { id: 'warp', label: 'Warp', asset: null },
   { id: 'zed', label: 'Zed', asset: null },
   { id: 'other', label: 'Other', asset: null },

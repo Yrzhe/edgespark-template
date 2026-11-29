@@ -4,6 +4,11 @@ All notable changes to this template are documented here. Format: [Keep a Change
 
 ## [Unreleased]
 
+### Changed
+- Website privacy section: one responsive lock illustration that fills the content column at every width, and six feature tiles with small product demos (three-column grid on desktop, swipe row on phones).
+- The harness marquee plays without a visible pause control; it still pauses on hover and renders statically under reduced motion.
+- TRAE is listed once as "TRAE"; the CLI installs to `~/.trae-cn` as well when that directory exists.
+
 ## [0.1.0] - 2026-11-29
 
 ### Added

@@ -1,0 +1,155 @@
+.site-privacy { display: flex; flex-direction: column; gap: 48px; padding-top: 120px; }
+.privacy-intro { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); align-items: end; gap: 56px; }
+.privacy-copy { display: grid; gap: 20px; padding-bottom: 8px; }
+.site .privacy-copy h2 { font-size: 52px; line-height: 56px; letter-spacing: -.015em; }
+.privacy-copy p { color: var(--site-muted); font-size: 18px; line-height: 28px; }
+
+.privacy-lock-art {
+  position: relative; isolation: isolate; overflow: clip; width: 100%; height: 300px;
+  border-radius: 20px; background: #dde3d6;
+}
+.privacy-lock-art::before, .privacy-lock-art::after { content: ''; position: absolute; }
+.privacy-lock-art::before {
+  inset: -170px -192px -90px -140px;
+  background: url(/agentdraft-art/rousseau-meadow.jpg) center / cover;
+}
+.privacy-lock-art::after {
+  inset: 0;
+  background: linear-gradient(in oklab 180deg, #fbfaf41a 0%, #fbfaf40d 45%, #0f1a172e 100%);
+}
+.privacy-lock-card, .privacy-lock-link { position: absolute; z-index: 1; }
+.privacy-lock-card {
+  top: 28px; left: 24px; width: min(262px, calc(100% - 48px)); padding: 14px;
+  display: grid; gap: 12px; border-radius: 16px; backdrop-filter: blur(14px);
+  background: #fbfaf4c7; box-shadow: 0 10px 30px #0f1a172e, 0 0 0 1px #ffffff8c;
+}
+.privacy-lock-draft { display: flex; align-items: center; gap: 10px; }
+.privacy-lock-draft strong, .privacy-lock-draft code { display: block; }
+.privacy-lock-draft strong { font-size: 14px; line-height: 18px; font-weight: 600; }
+.privacy-lock-draft code { margin-top: 1px; font-size: 11px; line-height: 15px; color: var(--site-muted); }
+.privacy-lock-icon {
+  display: grid; place-items: center; flex: 0 0 30px; height: 30px;
+  border-radius: 9px; background: var(--site-ink); color: var(--accent);
+}
+.privacy-lock-password { display: flex; align-items: center; gap: 8px; }
+.privacy-lock-password span { display: flex; align-items: center; height: 34px; }
+.privacy-lock-password span:first-child {
+  flex: 1; padding-inline: 12px; background: white; border-radius: 10px;
+  box-shadow: 0 0 0 1px #0f1a1714; font-size: 14px; line-height: 18px; letter-spacing: .18em;
+}
+.privacy-lock-password span:last-child {
+  padding-inline: 14px; background: var(--site-ink); color: var(--paper);
+  border-radius: 17px; font-size: 13px; line-height: 16px; font-weight: 500;
+}
+.privacy-lock-link {
+  top: 168px; left: min(208px, calc(100% - 220px)); height: 40px; padding: 0 16px 0 14px;
+  display: flex; align-items: center; gap: 8px; border-radius: 20px; background: var(--site-ink);
+  box-shadow: 0 8px 24px #0f1a1740; color: var(--paper); font-size: 13px; line-height: 16px;
+  font-weight: 500; white-space: nowrap;
+}
+.privacy-lock-link > span {
+  display: grid; place-items: center; flex: 0 0 22px; height: 22px;
+  background: var(--accent); color: var(--site-ink); border-radius: 50%;
+}
+
+.privacy-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.privacy-tile {
+  --privacy-tile-divider: var(--site-line);
+  min-width: 0; overflow: clip; border-radius: 20px; background: var(--sand);
+}
+.privacy-tile[data-tile=unlock] { --privacy-tile-divider: #c9ebd6; background: #e3f7ea; }
+.privacy-tile-copy { display: grid; gap: 6px; border-top: 1px solid var(--privacy-tile-divider); padding: 18px 24px 24px; }
+.privacy-tile-copy h3 { font-size: 17px; line-height: 22px; font-weight: 600; }
+.privacy-tile-copy p { color: var(--site-muted); font-size: 14px; line-height: 20px; }
+.privacy-tile[data-tile=unlock] .privacy-tile-copy p { color: #4e5a53; }
+
+.privacy-demo {
+  display: flex; flex-direction: column; justify-content: center; gap: 8px; height: 150px;
+  padding-inline: 28px; white-space: nowrap; font-size: 13px; line-height: 16px;
+}
+.privacy-demo svg { flex-shrink: 0; }
+.privacy-tile:is([data-tile=unlock], [data-tile=unlisted]) .privacy-demo { align-items: start; }
+.privacy-tile:is([data-tile=unlock], [data-tile=expiry]) .privacy-demo { gap: 10px; }
+.privacy-tile[data-tile=versions] .privacy-demo { gap: 12px; }
+.privacy-demo-row, .privacy-demo-branch, .privacy-demo-note, .privacy-header-chip, .privacy-unlock-pill {
+  display: flex; align-items: center;
+}
+.privacy-demo-row { gap: 10px; padding: 10px 12px; border-radius: 12px; background: white; box-shadow: 0 0 0 1px #0f1a170f; }
+.privacy-demo-row strong { font-size: 14px; line-height: 18px; font-weight: 600; }
+.privacy-demo-row > svg { color: var(--site-muted); }
+.privacy-demo-row small, .privacy-demo-branch small { margin-inline-start: auto; font-size: 12px; line-height: 16px; color: var(--site-muted); }
+.privacy-folder {
+  display: grid; place-items: center; flex: 0 0 24px; height: 24px;
+  border-radius: 7px; background: #e6efe4; color: #2e6b4e;
+}
+.privacy-password-badge, .privacy-copied, .privacy-extend-badge {
+  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+  border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 500;
+}
+.privacy-password-badge, .privacy-extend-badge { margin-inline-start: auto; background: var(--site-ink); }
+.privacy-password-badge { padding: 3px 8px; color: var(--accent); }
+.privacy-demo-branch { gap: 8px; padding: 8px 12px 8px 22px; color: #3f4842; font-size: 14px; line-height: 18px; }
+.privacy-demo-branch svg { color: #818c83; }
+.privacy-demo-note { gap: 6px; color: #2e6b4e; }
+.privacy-unlock-pill { gap: 10px; padding: 9px 10px 9px 14px; border-radius: 999px; background: var(--site-ink); color: var(--paper); }
+.privacy-unlock-pill > svg { color: var(--accent); }
+.privacy-copied { padding: 3px 9px; background: var(--accent); color: var(--deep); font-weight: 600; }
+.privacy-reset-note { padding-inline-start: 14px; }
+.privacy-header-chip { gap: 8px; padding: 7px 11px; border-radius: 9px; background: white; box-shadow: 0 0 0 1px #0f1a170f; }
+.privacy-header-chip svg { color: var(--site-muted); }
+.privacy-expired { padding-inline-end: 10px; background: #fbf1de; color: #8a5a12; box-shadow: 0 0 0 1px #9a6a1e26; }
+.privacy-expired > svg { color: inherit; }
+.privacy-extend-badge { padding: 5px 11px; color: var(--paper); }
+.privacy-kept-note { gap: 8px; padding-inline-start: 12px; color: #3f4842; }
+.privacy-kept-note > span { flex: 0 0 7px; height: 7px; border-radius: 50%; background: #4fc796; }
+.privacy-version-url { color: var(--site-muted); }
+.privacy-versions { display: flex; align-items: center; gap: 28px; }
+.privacy-versions > span {
+  position: relative; padding: 5px 12px; border-radius: 999px; background: white;
+  box-shadow: 0 0 0 1px #0f1a1714; color: var(--site-muted); font-weight: 500;
+}
+.privacy-versions > span + span::before {
+  content: ''; position: absolute; top: calc(50% - 1px); right: 100%;
+  width: 28px; height: 2px; background: #d8d6cc;
+}
+.privacy-versions > span:last-child { background: var(--site-ink); color: var(--accent); box-shadow: none; font-weight: 600; }
+
+@media (max-width: 1180px) {
+  .privacy-intro { gap: 28px; }
+  .privacy-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .privacy-demo { padding-inline: 18px; }
+}
+
+@media (max-width: 760px) {
+  .site-privacy { padding-top: 72px; }
+  .privacy-demo-row { gap: 8px; padding-inline-end: 8px; }
+  .privacy-unlock-suffix { display: none; }
+}
+
+@media (641px <= width <= 700px) {
+  .privacy-demo-row { gap: 6px; padding-inline: 8px; }
+  .privacy-demo-branch { padding-inline: 0; }
+  .privacy-password-badge { padding-inline: 7px; }
+}
+
+@media (max-width: 640px) {
+  .site-privacy { gap: 20px; }
+  .privacy-intro { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .privacy-copy { gap: 14px; padding-bottom: 0; }
+  .site .privacy-copy h2 { font-size: 40px; line-height: 42px; }
+  .privacy-copy p { font-size: 16px; line-height: 24px; }
+  .privacy-whole-project, .privacy-demo-branch small { display: none; }
+  .privacy-lock-art { height: 224px; }
+  .privacy-lock-art::before { inset: -150px -182px -76px -220px; }
+  .privacy-lock-card { top: 18px; left: 16px; width: min(250px, calc(100% - 32px)); }
+  .privacy-lock-link { inset: auto 32px 18px auto; }
+  .privacy-tiles {
+    display: flex; align-items: start; gap: 12px; margin-inline-end: calc(-1 * var(--gutter)); padding: 8px var(--gutter) 0 0;
+    overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .privacy-tiles::-webkit-scrollbar { display: none; }
+  .site .privacy-tiles[tabindex]:focus-visible { outline-offset: -2px; }
+  .privacy-tile { flex: 0 0 304px; scroll-snap-align: start; }
+  .privacy-demo { height: 136px; }
+  .privacy-tile-copy { padding-inline: 20px; }
+}

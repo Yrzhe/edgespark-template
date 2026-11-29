@@ -1,6 +1,6 @@
-2026-11-29T11:58:06.017Z
-1440px: hovering or tabbing into the marquee pauses it, and the pause button keeps it stopped after focus leaves
-1440px: faded marquee, 36 px/s, one accessible logo list, and no horizontal overflow
+2026-11-29T12:40:13.644Z
+1440px: the marquee autoplays, pauses on hover, and resumes when the pointer leaves
+1440px: centered marquee, 36 px/s, 0.072px loop seam, and no horizontal overflow
 1440px: reduced motion displays the static, wrapping logo list with no overflow
 1440px: branding, no dashboard link, no horizontal overflow, screenshots saved
 1440px: #how-it-works reached
@@ -20,7 +20,7 @@ GET /llms.txt: 200 text/plain
 GET /llms.txt: 200 text/plain
 Outgoing link opens https://www.metmuseum.org/art/collection/search/437515
 390px: both hero links fit side by side with equal width, 16px gutters and at least 44px height
-390px: faded marquee, 36 px/s, one accessible logo list, and no horizontal overflow
+390px: centered marquee, 36 px/s, 0.072px loop seam, and no horizontal overflow
 390px: reduced motion displays the static, wrapping logo list with no overflow
 390px: branding, no dashboard link, no horizontal overflow, screenshots saved
 390px: #how-it-works reached
@@ -38,5 +38,5 @@ GET /llms.txt: 200 text/plain
 GET /llms.txt: 200 text/plain
 Outgoing link opens https://www.metmuseum.org/art/collection/search/437515
 360px: both hero links fit side by side with equal width, 16px gutters and at least 44px height
-360px: faded marquee, 36 px/s, one accessible logo list, and no horizontal overflow
+360px: centered marquee, 36 px/s, 0.072px loop seam, and no horizontal overflow
 360px: reduced motion displays the static, wrapping logo list with no overflow

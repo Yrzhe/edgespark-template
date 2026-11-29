@@ -32,6 +32,7 @@ const topAgents = ['Claude Code', 'Codex', 'Antigravity', 'Cursor', 'OpenClaw', 
 const screenshotStyle = '.ad-keys-table td:nth-child(2) code { visibility: hidden; }'
 
 async function pickerShot(filename) {
+  if (!process.argv.includes('--ad35-captures')) return
   await page.evaluate(() => document.fonts.ready)
   await page.screenshot({ path: fileURLToPath(new URL(`./${filename}.png`, import.meta.url)), animations: 'disabled', style: screenshotStyle })
 }
@@ -141,6 +142,10 @@ try {
   await page.getByLabel('Password').fill(credentials.password)
   await page.getByRole('button', { name: 'Sign in' }).click()
   await page.getByRole('heading', { name: 'Agent keys', exact: true }).waitFor()
+  await page.evaluate(() => localStorage.setItem('agentdraft.last-setup-agent', 'trae-cn'))
+  await open('/app/agents')
+  await picker().getByRole('button', { name: 'TRAE', exact: true, pressed: true }).waitFor()
+  passes('A saved TRAE China preference selects the unified TRAE entry after reload')
   await verifyFirstRun()
 
   for (const width of [1440, 390]) {
@@ -180,10 +185,13 @@ try {
       await more().press('Enter')
       assert.ok(await search().evaluate(input => input === document.activeElement))
       const options = picker().getByRole('option')
-      assert.equal(await options.count(), 33)
+      assert.equal(await options.count(), 32)
       assert.equal(await options.last().getAttribute('id'), await picker().getByRole('option', { name: 'Other', exact: true }).getAttribute('id'))
       await search().press('ArrowDown')
       assert.equal(await search().getAttribute('aria-activedescendant'), await picker().getByRole('option', { name: 'Codex', exact: true }).getAttribute('id'))
+      await search().fill('trae')
+      assert.equal(await options.count(), 1)
+      await picker().getByRole('option', { name: 'TRAE', exact: true }).waitFor()
       await search().fill('no agent matches this')
       await picker().getByRole('status').getByText('No agents found.').waitFor()
       await search().fill('')
@@ -195,7 +203,7 @@ try {
       assert.ok(await more().evaluate(button => button === document.activeElement))
       await open('/app/agents')
       await picker().getByRole('button', { name: 'DeepSeek Harness', exact: true, pressed: true }).waitFor()
-      passes('1440px: six logo chips, 33 options with Other last, keyboard filtering and selection, and DeepSeek Harness still selected after reload')
+      passes('1440px: six logo chips, 32 options with one TRAE and Other last, keyboard search, and DeepSeek Harness still selected after reload')
     }
     if (mobile) await choose('Codex')
     const agent = mobile ? 'codex' : 'deepseek'

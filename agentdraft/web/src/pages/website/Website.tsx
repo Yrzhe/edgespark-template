@@ -1,18 +1,18 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import {
-  Archive, ArrowDownToLine, ChartNoAxesColumn, Clapperboard, EyeOff, FileText,
-  GitBranch, GitFork, Link, ListChecks, LockKeyhole, Menu, MessageSquarePlus,
-  Pause, Play, Plus, SquareCode, Timer, Vote, X,
+  ArrowDownToLine, ChartNoAxesColumn, Clapperboard, FileText, GitFork,
+  ListChecks, LockKeyhole, Menu, MessageSquarePlus, Plus, SquareCode, Vote, X,
 } from 'lucide-react'
 import { Wordmark } from '../../components/Wordmark'
 import { agentHarnesses, agentLogoPath } from '../../lib/agent-harnesses'
 import { agentDraftLinks, deployCommand } from '../../lib/agentdraft-links'
 import {
   ChoicesIllustration, DashboardIllustration, DesignIllustration, DesktopHeroArt,
-  LockIllustration, MobileHeroArt, MobileLockIllustration, QuizIllustration,
+  MobileHeroArt, QuizIllustration,
   ReportIllustration, VideoIllustration,
 } from './Illustrations'
 import { docsExamples, draftExamples } from './examples'
+import { Privacy } from './Privacy'
 import './website.css'
 
 const navLinks = [
@@ -50,15 +50,6 @@ const useCases = [
   { title: 'Choices you settle with one tap', agent: 'Claude Code', prompt: 'Give me three logo options and ask the team to vote', Icon: Vote, Illustration: ChoicesIllustration },
 ]
 
-const features = [
-  { title: 'Passwords where you want them', description: 'A draft follows its project’s lock unless you give it its own.', Icon: LockKeyhole },
-  { title: 'One-tap unlock link', description: 'Send the link, not the password. Reset it and every old one stops working.', Icon: Link },
-  { title: 'Unlisted, unindexed', description: 'No directory, no search engines, no referrer sent when a viewer clicks out.', Icon: EyeOff },
-  { title: 'Expiry closes, never deletes', description: 'An expired link closes; nothing is deleted. Extend it and the same link opens again.', Icon: Timer },
-  { title: 'Same link, every version', description: 'Each publish is a new version at the same URL. Roll back in one click.', Icon: GitBranch },
-  { title: 'Archive when you’re done', description: 'Out of your lists, link still working unless you close it.', Icon: Archive },
-]
-
 function Header() {
   const [open, setOpen] = useState(false)
   const menu = useRef<HTMLButtonElement>(null)
@@ -88,7 +79,6 @@ function DeployIcon() {
 function AgentMarquee() {
   const marquee = useRef<HTMLDivElement>(null)
   const firstList = useRef<HTMLUListElement>(null)
-  const [paused, setPaused] = useState(false)
 
   useLayoutEffect(() => {
     const container = marquee.current
@@ -113,16 +103,11 @@ function AgentMarquee() {
   ))
 
   return (
-    <div className="site-hero-agents" data-paused={paused} ref={marquee}>
-      <div className="site-agent-window">
-        <div className="site-agent-track">
-          <ul className="site-agent-list" aria-label="Supported agents" role="list" ref={firstList}>{chips}</ul>
-          <ul className="site-agent-list" aria-hidden="true">{chips}</ul>
-        </div>
+    <div className="site-hero-agents" ref={marquee}>
+      <div className="site-agent-track">
+        <ul className="site-agent-list" aria-label="Supported agents" role="list" ref={firstList}>{chips}</ul>
+        <ul className="site-agent-list" aria-hidden="true">{chips}</ul>
       </div>
-      <button className="site-agent-pause" type="button" aria-label="Pause logo scrolling" aria-pressed={paused} onClick={() => setPaused(!paused)}>
-        {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-      </button>
     </div>
   )
 }
@@ -233,27 +218,6 @@ function LiveDrafts() {
         <pre>{draftExamples[selected].code}</pre>
       </div>
       <pre className="live-mobile-code mobile-only">{draftExamples[2].code.split('\n\n')[0]}</pre>
-    </section>
-  )
-}
-
-function Privacy() {
-  return (
-    <section className="site-inner site-privacy">
-      <div className="site-two-column-copy">
-        <h2>Private until you send it.</h2>
-        <p>A draft is a long unguessable link. Lock <span className="desktop-only">a whole</span><span className="mobile-only">a</span> project or one draft, and share the unlock link instead of the password.</p>
-        <div className="desktop-only lock-art" role="img" aria-label="Illustration of a password-protected draft and its unlock link"><LockIllustration /></div>
-        <div className="mobile-only lock-art" role="img" aria-label="Illustration of a password-protected draft and its unlock link"><MobileLockIllustration /></div>
-      </div>
-      <ul>
-        {features.map(({ title, description, Icon }, index) => (
-          <li key={title}>
-            <span className={index === 1 ? 'feature-icon feature-mint desktop-only' : 'feature-icon desktop-only'} aria-hidden="true"><Icon size={18} /></span>
-            <div><h3>{title}</h3><p className="desktop-only">{description}</p></div>
-          </li>
-        ))}
-      </ul>
     </section>
   )
 }

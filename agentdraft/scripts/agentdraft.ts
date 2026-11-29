@@ -279,7 +279,6 @@ const skillPaths: Record<string, string> = {
   "qwen-code": ".qwen/skills/agentdraft/SKILL.md",
   "rovo-dev": ".rovodev/skills/agentdraft/SKILL.md",
   trae: ".trae/skills/agentdraft/SKILL.md",
-  "trae-cn": ".trae-cn/skills/agentdraft/SKILL.md",
   warp: ".agents/skills/agentdraft/SKILL.md",
   workbuddy: ".workbuddy/skills/agentdraft/SKILL.md",
   zed: ".agents/skills/agentdraft/SKILL.md",
@@ -356,8 +355,18 @@ async function installSkill(address: string, agent: string) {
     throw new Error("The site did not return an AgentDraft skill.");
   }
   const path = join(homedir(), skillPaths[agent]);
-  await atomicWrite(path, skill, 0o644);
-  console.log("Installed AgentDraft skill at " + path);
+  const destinations = [path];
+  if (agent === "trae") {
+    const traeChinaHome = join(homedir(), ".trae-cn");
+    const directory = await stat(traeChinaHome).catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error;
+    });
+    if (directory?.isDirectory()) destinations.push(join(traeChinaHome, "skills", "agentdraft", "SKILL.md"));
+  }
+  for (const destination of destinations) {
+    await atomicWrite(destination, skill, 0o644);
+    console.log("Installed AgentDraft skill at " + destination);
+  }
   if (agent === "other") console.log("Add to your agent instructions: Read the AgentDraft skill at " + path + ".");
   if (agent === "gitlab-duo") console.log("Start GitLab Duo CLI with --enable-global-skills true to discover this skill.");
 }

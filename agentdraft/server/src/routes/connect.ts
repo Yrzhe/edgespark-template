@@ -40,7 +40,6 @@ const agents = {
   "qwen-code": "Qwen Code",
   "rovo-dev": "Rovo Dev",
   trae: "TRAE",
-  "trae-cn": "TRAE 中国版",
   warp: "Warp",
   workbuddy: "WorkBuddy",
   zed: "Zed",
