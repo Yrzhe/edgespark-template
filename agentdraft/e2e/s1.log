@@ -1,0 +1,10 @@
+Inbox exists, owner can mint a key, cookie-only mutation and draft token mint rejected
+§12.9 HTML bytes and CDN CSP verified.
+Signed-in dashboard can read owner identity. The sandboxed draft can read neither owner token nor management data.
+Chart.js, Google Fonts, and Tailwind run inside the draft.
+An ESM entry imported a relative module and fetched draft JSON.
+A relative image loaded, the video played and sought to 2 s, and a relative nested folder opened.
+§12.10 Password-protected draft has privacy headers before access is granted.
+§12.13 Republishing keeps the URL, removes stale files, and rollback restores v1.
+§12.7 Expired, deleted and unknown drafts return identical 404 bodies and privacy headers.
+Cleaned up test drafts and projects and revoked the disposable key.

@@ -1,0 +1,8 @@
+§12.1, 3, 11, 12 Project and draft cookies stay within their scope. Foreign and malformed capabilities return 404.
+§12.4, 14 Moving and rotating invalidate the old scope cookie and capability without changing the share URL.
+§12.2 Password form accepts the correct credential and limits attempts after five failures.
+Password form and one-click unlock work. A pasted capability asks a fresh Chrome profile for the password.
+Signed-in dashboard can read owner identity. The sandboxed draft can read neither owner token nor management data.
+An ESM entry imported a relative module and fetched draft JSON.
+A relative image loaded, the video played and sought to 2 s, and a relative nested folder opened.
+Cleaned up test drafts and projects and revoked the disposable key.

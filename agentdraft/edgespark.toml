@@ -1,0 +1,8 @@
+project_id = "9a7a9bbe-a5d9-4567-a4ef-615dc1f1b717"
+
+[server]
+path = "server"
+
+[web]
+path = "web"
+output_path = "web/dist"

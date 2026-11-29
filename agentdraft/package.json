@@ -1,0 +1,8 @@
+{
+  "name": "agentdraft",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync:agent-cli": "node scripts/sync-agent-cli.mjs"
+  }
+}

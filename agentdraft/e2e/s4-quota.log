@@ -1,0 +1,3 @@
+AD-24 A 500 MiB ledger reservation blocked upload. Owner read reclaimed an hour-old pending object and the D1 row.
+AD-24 A consumed ticket cannot be reused and the attached bytes remain available.
+Cleaned up test drafts and projects and revoked the disposable key.

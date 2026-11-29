@@ -1,0 +1,11 @@
+2026-11-29T11:59:16.844Z
+D0: intercepted empty Inbox reads, then opened search and selected OpenClaw in the first-run card
+1440px: six logo chips, 33 options with Other last, keyboard filtering and selection, and DeepSeek Harness still selected after reload
+1440px: live setup prompt includes --agent deepseek
+1440px: copied the live prompt, verified masking and reveal, observed real pending and connected reads, and saw the new key without reload
+1440px: expired-state screenshot uses one intercepted GET status read
+390px: remembered off-chip selection, accessible manual path, lettermark row, and Escape dismisses search while keeping the sheet open
+390px: live setup prompt includes --agent codex
+390px: copied the live prompt, verified masking and reveal, observed real pending and connected reads, and saw the new key without reload
+390px: expired-state screenshot uses one intercepted GET status read
+Cleanup verified 4 test codes consumed and 4 keys revoked

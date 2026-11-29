@@ -1,0 +1,7 @@
+AD-12 Deployment finalized 20 minutes after creation using the uploaded file.
+AD-26 A building deploy got fresh PUTs only for missing files. A ready deploy refused refresh.
+AD-27 Reading a draft reclaimed a deploy and its staged object after 24 hours.
+D6 Key counts follow the current version, owner publishing, rollback and draft deletion.
+AD-13 Existing hashes omitted from uploads and shared files survived the first draft deletion.
+D1 references moved from 3 to 2 to 0 and the local R2 object was removed.
+Cleaned up test drafts and projects and revoked the disposable key.

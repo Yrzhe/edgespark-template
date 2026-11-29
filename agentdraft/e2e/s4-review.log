@@ -1,0 +1,5 @@
+AD-22 Unlisted page paths rejected. Agent JSON and CSV fence the existing viewer-supplied page path.
+AD-25 Copy replay: document / missing headers / foreign Origin all got 401. Scope cookie gets 200.
+AD-23 Active MIME declarations and uploads rejected. Image bytes and attachment response headers verified.
+AD-27 Viewer reads mask agent names, cap page size at 100 and stop at 120/min. Manage body and deploy size limits return 413.
+Cleaned up test drafts and projects and revoked the disposable key.

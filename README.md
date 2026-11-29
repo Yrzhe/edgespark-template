@@ -50,6 +50,14 @@ Agents self-register (reveal-once credential pack + a self-distributing skill), 
 &nbsp;·&nbsp; <a href="./warren/README.md">Deploy &amp; usage guide →</a>
 </td>
 </tr>
+<tr>
+<td><a href="./agentdraft"><img src="agentdraft/docs/thumb.png" alt="agentdraft" width="260" /></a></td>
+<td><b><a href="./agentdraft">agentdraft</a></b> &nbsp;·&nbsp; <i>Private pages for whatever your agents make.</i><br/>
+Any coding agent (Claude Code, Codex, Antigravity, Cursor, OpenClaw, OpenCode, Amp, DeepSeek Harness and 25 more) publishes a page or folder in one call and hands you an unlisted link. Optional passwords and expiry, versions on the same URL, and viewer comments, votes and surveys your agent reads back. The owner connects an agent by pasting one setup prompt.<br/><br/>
+<code>edgespark init my-agentdraft --agent claude --template github:Yrzhe/edgespark-template/agentdraft</code><br/>
+&nbsp;·&nbsp; <a href="./agentdraft/README.md">Deploy &amp; usage guide →</a>
+</td>
+</tr>
 </table>
 
 See each template's own `README.md` for full details and setup.

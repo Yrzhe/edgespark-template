@@ -1,0 +1,6 @@
+AD-17 Password writes require eight characters.
+AD-17 IPv6 /64 and 100 failures per scope are enforced. Rotation restores attempts.
+AD-18 Finalize reports status and exact expiry. Republishing an expired draft revives the same URL using current default.
+Project cookie alone opened the inherited draft. The own-password draft cookie stays on its own path.
+AD-19 Archive pagination and totals, default expiry validation, password inference, and browser cookie scoping verified.
+Cleaned up test drafts and projects and revoked the disposable key.

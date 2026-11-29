@@ -1,0 +1,8 @@
+Publish: 2 files, 1738 bytes. Largest files:
+  1640 bytes  "index.html"
+  98 bytes  "agentdraft.json"
+The hosted comment recipe captured and saved a DOM PNG in opaque Chrome, omitting the cross-origin image.
+The CLI refreshed a simulated expired PUT URL and completed its actual EdgeSpark deploy.
+Fresh agent used only the key and llms.txt URL to discover the hosted CLI, create a protected project, publish, read a viewer comment and add a reply.
+Republishing a single HTML file retained the same share URL. Hosted CLI exactly matches the downloadable source.
+Cleaned up test drafts and projects and revoked the disposable key.

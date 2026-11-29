@@ -1,0 +1,5 @@
+2026-11-29T07:51:06.799Z
+Live setup read returned owner_exists=true and D10 showed sign-in only.
+Intercepted owner_exists=false showed the labelled create form. A mismatched confirmation did not call sign-up.
+Existing owner signed in through the EdgeSpark SDK.
+Intercepted /api/me 403 showed the non-owner state. Sign out cleared the real browser session.

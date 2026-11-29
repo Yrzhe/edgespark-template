@@ -1,0 +1,9 @@
+§12.15 The 30-day default applies only at publish. Explicit and default never both work.
+§12.16 Expiry hides the link and retains version files. Extending revives the same URL.
+§12.17 Archive visibility and links follow settings. Republish restores the draft to its project.
+§12.18 Lucide matching, deterministic fallback, owner overrides and title suggestions verified.
+W2 additions: active draftCount, filtered total, exact expires_at, and project icon creation validated.
+Current version ordinals update across publish, rollback, project lists and archive.
+Cover priority and same-draft restrictions verified. Protected cover requires access.
+AD-21 Project deletion returns a 409 draft count while occupied and succeeds after the only draft is deleted.
+Cleaned up test drafts and projects and revoked the disposable key.

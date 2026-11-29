@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795933273061,
+      "tag": "0000_breezy_angel",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795933727162,
+      "tag": "0001_access_and_covers",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795934663032,
+      "tag": "0002_shared_blob_objects",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1795936608143,
+      "tag": "0003_viewer_upload_ledger",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1795936866429,
+      "tag": "0004_draft_key_attribution",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1795937712544,
+      "tag": "0005_agent_connect_codes",
+      "breakpoints": true
+    }
+  ]
+}

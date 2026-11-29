@@ -1,0 +1,10 @@
+2026-11-29T07:39:03.172Z
+D5: archive filters, search, link copy, closing/reopening, unarchive and Undo verified
+D7: each setting type persisted through the API; defaults restored
+D6: a draft published by the test key increments only that key’s API count
+D6: Connect an agent entry, manual key creation, one-time clipboard copy, and actual Bearer revocation verified
+D6: docs link reached /llms.txt (200 text/plain)
+D4: collections and counts, literal viewer text, attachment bytes, version filter, JSON/CSV downloads, pause/resume, record delete, and collection clear verified
+M1/M3: 24-hour activity digest and mobile Viewer data navigation verified
+Cleanup verified no active walkthrough key remains
+Cleanup verified 3 draft and project resources absent

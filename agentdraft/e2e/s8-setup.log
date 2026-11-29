@@ -1,0 +1,4 @@
+AD-33 Public setup returned only owner_exists=true with no-store.
+AD-33 Authenticated non-owner received 403 owner_required across 32 owner and management routes.
+AD-33 Owner session retained dashboard, token, and key access.
+Removed the disposable local auth user and its session.

@@ -1,0 +1,7 @@
+File summary, secret refusal, repeated include globs, ignore rules and JSON stdout passed.
+Committed create response loss, transient network/5xx PUT failures and two URL refreshes passed.
+Project creation, republish deploy start, and record creation reuse resources on a matching retry.
+Protected 200 asset CORS is null. A repeated finalize still returns the same version.
+R2 staging object existed before finalize and was absent after sealing.
+Pinned recipe SHA-384 matches the downloaded library. Both docs prohibit embedding credentials.
+Cleaned up test drafts and projects and revoked the disposable key.

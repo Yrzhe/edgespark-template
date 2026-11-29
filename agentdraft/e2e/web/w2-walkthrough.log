@@ -1,0 +1,15 @@
+2026-11-29T07:38:51.936Z
+D10: EdgeSpark SDK sign-in and authenticated dashboard session
+D0: visual state only using intercepted empty Inbox reads; connection card visible
+D9: created customized and password-protected projects, then copied the one-time password
+D2: icon search, selection, tint, auto-match, shuffle, and Escape against S3
+D1: non-empty project delete shows the count from the API 409
+D1: API-backed project list, filters, counts, and search
+D3: opened and copied the draft link, switched preview sizes, and restored the v1 bytes
+D3: access changes persist and the anonymous viewer route enforces them
+D8: closed link, 30-day reopen, exact expiry Undo, and Never verified against server and viewer URLs
+M1–M4: mobile project and draft navigation, Share, bottom sheet, expiry, and no overflow
+AD-20: minimum password length, unlock link rotation, and inherited-access helper verified
+D9: move retained URL, archive/Undo persisted, and typed delete closed the viewer URL
+Dashboard search shortcut and sign-out verified. No browser page errors.
+Cleanup verified 3 draft and project resources absent

@@ -1,0 +1,14 @@
+§12.19 Draft without a declaration returns 404 on viewer data paths.
+§12.20, 23 Add-only reads are denied for viewers, available to owner and agent, and one-per-viewer replaces.
+§12.21 Protected data routes use the same access gate as the draft.
+§12.22, 24, 28 Limits, round-tripped attachment bytes, selector/rect/quote, and fenced viewer content verified.
+§12.25–27 Agent replies survive republish. Pause, cross-draft replay, exports and clear verified.
+A 10 MiB upload round-tripped. Both an over-cap declaration and an over-cap request stream returned 413.
+§12.22 Record cap, uploads disabled, and 30 viewer writes per minute verified.
+Signed-in dashboard can read owner identity. The sandboxed draft can read neither owner token nor management data.
+An ESM entry imported a relative module and fetched draft JSON.
+The same isolated draft added and listed a record through agentdraft.js.
+A relative image loaded, the video played and sought to 2 s, and a relative nested folder opened.
+Owner activity counted last-day viewer records in descending order and excluded deleted drafts.
+§12.24 The browser saved selector, rectangle, quote and its canvas PNG; the agent downloaded the stored image.
+Cleaned up test drafts and projects and revoked the disposable key.

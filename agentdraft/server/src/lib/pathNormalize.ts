@@ -1,0 +1,32 @@
+/**
+ * Normalize and secure a hosted-site request path before it is used to look up a file.
+ * Rejects traversal, control characters (incl. null bytes), and bad encodings; resolves
+ * directories to index.html. The result always has a leading slash and never contains
+ * '.'/'..' segments. Ordinary characters like spaces in filenames are allowed.
+ */
+export function normalizeSitePath(raw: string): string {
+  let p: string;
+  try {
+    p = decodeURIComponent(raw);
+  } catch {
+    throw new Error("bad-encoding");
+  }
+  // Reject ASCII control characters (0x00-0x1F), including null bytes — they must never
+  // reach DB or storage keys. Done via char codes to avoid embedding control chars in source.
+  for (let i = 0; i < p.length; i++) {
+    if (p.charCodeAt(i) < 0x20) throw new Error("control-char");
+  }
+
+  const parts = p.split("/").filter((seg) => seg.length > 0);
+  for (const seg of parts) {
+    if (seg === "." || seg === "..") throw new Error("traversal");
+  }
+
+  let path = "/" + parts.join("/");
+  const isDir = raw === "" || raw === "/" || raw.endsWith("/");
+  if (isDir) {
+    path = (path === "/" ? "" : path) + "/index.html";
+  }
+  if (path.length > 1024) throw new Error("too-long");
+  return path;
+}

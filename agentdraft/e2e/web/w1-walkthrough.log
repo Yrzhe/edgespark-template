@@ -1,0 +1,42 @@
+2026-11-29T11:58:06.017Z
+1440px: hovering or tabbing into the marquee pauses it, and the pause button keeps it stopped after focus leaves
+1440px: faded marquee, 36 px/s, one accessible logo list, and no horizontal overflow
+1440px: reduced motion displays the static, wrapping logo list with no overflow
+1440px: branding, no dashboard link, no horizontal overflow, screenshots saved
+1440px: #how-it-works reached
+1440px: #live-drafts reached
+1440px: #self-host reached
+1440px: header Deploy your own opens the repository in a new tab
+1440px: all three Live drafts examples and all three docs tabs respond, including tab keyboard navigation
+GET /llms.txt: 200 text/plain
+1440px: #top reached
+1440px: hero Deploy your own opens the repository in a new tab
+1440px: self-host CTA copies the canonical install command
+GET /llms.txt: 200 text/plain
+GET /llms.txt: 200 text/plain
+Outgoing link opens https://github.com/Yrzhe/edgespark-template/tree/main/agentdraft
+Outgoing link opens https://github.com/Yrzhe/edgespark-template/tree/main/agentdraft#readme
+GET /llms.txt: 200 text/plain
+GET /llms.txt: 200 text/plain
+Outgoing link opens https://www.metmuseum.org/art/collection/search/437515
+390px: both hero links fit side by side with equal width, 16px gutters and at least 44px height
+390px: faded marquee, 36 px/s, one accessible logo list, and no horizontal overflow
+390px: reduced motion displays the static, wrapping logo list with no overflow
+390px: branding, no dashboard link, no horizontal overflow, screenshots saved
+390px: #how-it-works reached
+390px: #live-drafts reached
+390px: #self-host reached
+390px: menu opens, closes, restores focus on Escape, and closes on navigation
+GET /llms.txt: 200 text/plain
+390px: #top reached
+390px: hero Deploy your own opens the repository in a new tab
+390px: self-host CTA copies the canonical install command
+GET /llms.txt: 200 text/plain
+Outgoing link opens https://github.com/Yrzhe/edgespark-template/tree/main/agentdraft
+Outgoing link opens https://github.com/Yrzhe/edgespark-template/tree/main/agentdraft#readme
+GET /llms.txt: 200 text/plain
+GET /llms.txt: 200 text/plain
+Outgoing link opens https://www.metmuseum.org/art/collection/search/437515
+360px: both hero links fit side by side with equal width, 16px gutters and at least 44px height
+360px: faded marquee, 36 px/s, one accessible logo list, and no horizontal overflow
+360px: reduced motion displays the static, wrapping logo list with no overflow
