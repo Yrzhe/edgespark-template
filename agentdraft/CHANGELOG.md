@@ -6,6 +6,7 @@ All notable changes to this template are documented here. Format: [Keep a Change
 
 ### Added
 - Share image (`/og.png`, 1200×630) with `summary_large_image` cards, and an iOS home-screen icon.
+- `agentdraft access` sets, changes or removes password access on an existing draft (`agentdraft access <slug>`) or project (`--project <slug>`). The skill explains how an agent creates the password file and hands the password to the owner.
 
 ### Changed
 - Agent setup is one installer command: `install.sh` takes the origin, setup code and agent ID, and puts the CLI (`agentdraft.mjs`), `SKILL.md` and a 0600 `credentials.json` together in the harness's skill folder, with a `.gitignore` that keeps the key out of synced skill repositories. The installed skill names the CLI's full path. `~/.agentdraft` and the `~/.local/bin` link are no longer used; `agentdraft update` refreshes the CLI and skill in place and replaces `agentdraft skill install`.
@@ -17,6 +18,9 @@ All notable changes to this template are documented here. Format: [Keep a Change
 ### Fixed
 - Publishing, viewer collections, draft and archive lists, the activity feed and draft file serving on production: joined database reads now give every column a unique name, because the production database returns rows keyed by column name and same-named columns overwrote each other.
 - Sign-up closes once the owner account exists.
+- Password access works on production. Setting a password returned 500 because production Workers reject PBKDF2 above 100,000 iterations; hashes now use 100,000 and record the iteration count (`pbkdf2-sha256$<count>$<salt>$<digest>`).
+- `agentdraft publish --draft` rejects `--title`, `--project`, `--expires`, `--access` and `--password-file` instead of ignoring them.
+- The CLI rejects an option whose value is missing (`--draft --access link` no longer reads `--access` as the slug), and `agentdraft access` without a draft slug or `--project` says what it needs.
 - Viewer comments, answers and picks save from iPhone Safari: the draft content policy names the site's origin next to `'self'` and allows `connect-src`, because WebKit did not match `'self'` for requests from the sandboxed draft page.
 
 ## [0.1.0] - 2026-11-29

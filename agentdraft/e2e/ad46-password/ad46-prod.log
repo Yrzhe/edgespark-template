@@ -1,0 +1,58 @@
+
+== 1. publish --access password
+exit=0
+{"url":"https://humble-puma-3081.edgespark.app/api/public/d/EGhbSRxFkOyVNexNjhJQIsaV/","unlock_url":"https://humble-puma-3081.edgespark.app/api/public/d/EGhbSRxFkOyVNexNjhJQIsaV/?k=REDACTED","version":"8f32af6bb091b46dc424e2b8","status":"active","expires_at":1796374385202,"slug":"EGhbSRxFkOyVNexNjhJQIsaV"}
+
+slug=EGhbSRxFkOyVNexNjhJQIsaV
+unlock_url present: yes
+
+== 2. share URL without password
+status=401
+page content: no
+type="password"
+
+== 3. unlock URL
+status=200
+page content: yes
+
+== 4. wrong password via form
+status=401
+
+== 5. correct password via form
+status=401
+follow: status=401
+page content: no
+
+== 6a. access <slug> --access password (rotate to pw2)
+{"id":"39ee4cf7acb00ed648a9e569","projectId":"inbox","slug":"EGhbSRxFkOyVNexNjhJQIsaV","title":"PW E2E","access":"password","currentVersionId":"8f32af6bb091b46dc424e2b8","expiresAt":1796374385202,"archivedAt":null,"collecting":true,"publishedBy":"Claude Code · yrzhe (2)","publishedByKeyId":"REDACTED","createdAt":1796287985202,"updatedAt":1796288010145,"projectSlug":"IYGmhfPqcaLXKrTsJfZ4O9d9","projectTitle":"Inbox","url":"https://humble-puma-3081.edgespark.app/api/public/d/EGhbSRxFkOyVNexNjhJQIsaV/","effectiveAccess":"password","status":"active","archived":false,"expired":false,"cover":null,"unlock_url":"https://humble-puma-3081.edgespark.app/api/public/d/EGhbSRxFkOyVNexNjhJQIsaV/?k=REDACTED","fileCount":1,"totalBytes":159,"versionNumber":1}
+
+old cookie after rotation: status=401
+old password: status=401
+new password: status=401
+follow: status=401
+page content: no
+
+== 6b. access <slug> --access link
+{"id":"39ee4cf7acb00ed648a9e569","projectId":"inbox","slug":"EGhbSRxFkOyVNexNjhJQIsaV","title":"PW E2E","access":"link","currentVersionId":"8f32af6bb091b46dc424e2b8","expiresAt":1796374385202,"archivedAt":null,"collecting":true,"publishedBy":"Claude Code · yrzhe (2)","publishedByKeyId":"REDACTED","createdAt":1796287985202,"updatedAt":1796288028673,"projectSlug":"IYGmhfPqcaLXKrTsJfZ4O9d9","projectTitle":"Inbox","url":"https://humble-puma-3081.edgespark.app/api/public/d/EGhbSRxFkOyVNexNjhJQIsaV/","effectiveAccess":"link","status":"active","archived":false,"expired":false,"cover":null,"fileCount":1,"totalBytes":159,"versionNumber":1}
+
+share URL, no cookie: status=200
+page content: yes
+
+== 7. project with password
+exit=0
+{"id":"49be3f184109d9da3c5316bb","slug":"NwUInMMKmJDxzqT1sYlDEPDE","title":"PW E2E project","icon":"projector","tint":"#F6D9C2","iconMode":"match","access":"link","createdAt":1796288033965,"updatedAt":1796288033965,"url":"https://humble-puma-3081.edgespark.app/api/public/p/NwUInMMKmJDxzqT1sYlDEPDE/"}
+
+{"id":"49be3f184109d9da3c5316bb","slug":"NwUInMMKmJDxzqT1sYlDEPDE","title":"PW E2E project","icon":"projector","tint":"#F6D9C2","iconMode":"match","access":"password","createdAt":1796288033965,"updatedAt":1796288036125,"url":"https://humble-puma-3081.edgespark.app/api/public/p/NwUInMMKmJDxzqT1sYlDEPDE/","unlock_url":"https://humble-puma-3081.edgespark.app/api/public/p/NwUInMMKmJDxzqT1sYlDEPDE/?k=REDACTED"}
+
+project URL, no cookie: status=401
+
+== 8. publish --draft with creation-only flag
+--access only applies when a draft is created. Change access with agentdraft access EGhbSRxFkOyVNexNjhJQIsaV.
+exit=0
+
+== 9. errors guarded
+access needs a draft slug or --project <slug>, not both.
+access needs a draft slug or --project <slug>, not both.
+Unknown or incomplete option --draft
+
+draft=EGhbSRxFkOyVNexNjhJQIsaV project=NwUInMMKmJDxzqT1sYlDEPDE

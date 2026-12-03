@@ -1,0 +1,23 @@
+== F1. set password pw1 on EGhbSRxFkOyVNexNjhJQIsaV
+https://humble-puma-3081.edgespark.app/api/public/d/EGhbSRxFkOyVNexNjhJQIsaV/
+https://humble-puma-3081.edgespark.app/api/public/d/EGhbSRxFkOyVNexNjhJQIsaV/?k=REDACTED
+Access: password
+share URL: status=401
+page content: no
+== F2. wrong password: status=401
+gate marks field invalid: 1
+== F3. correct password: status=302 (302 expected)
+with cookie, following redirects: status=200
+page content: yes
+== F4. rotate to pw2
+rotated
+old cookie: status=401
+page content: no
+old password: status=401
+new password: status=302
+with cookie, following redirects: status=200
+page content: yes
+== F5. browser
+gate: status=401 password field=1
+wrong: status=401 invalid=1
+correct: url=https://humble-puma-3081.edgespark.app/api/public/d/EGhbSRxFkOyVNexNjhJQIsaV/~c/REDACTED/ marker=true frames=1

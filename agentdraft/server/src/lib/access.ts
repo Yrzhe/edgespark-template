@@ -4,7 +4,10 @@ import { invalid } from "./http";
 import type { DraftState } from "./state";
 
 const encoder = new TextEncoder();
-const rounds = 600_000;
+// PBKDF2-SHA256 cost. Production Workers reject PBKDF2 above 100,000 iterations, so this is the ceiling;
+// the count is stored in each hash so a later increase leaves existing hashes valid.
+const rounds = 100_000;
+const scheme = "pbkdf2-sha256";
 
 export function base64url(bytes: Uint8Array) {
   return btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
@@ -21,15 +24,23 @@ export function constantTime(left: string, right: string) {
   return diff === 0;
 }
 
-async function passwordDigest(password: string, salt: Uint8Array<ArrayBuffer>) {
+async function passwordDigest(password: string, salt: Uint8Array<ArrayBuffer>, iterations: number) {
   const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
-  const digest = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: rounds, hash: "SHA-256" }, key, 256);
+  const digest = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations, hash: "SHA-256" }, key, 256);
   return base64url(new Uint8Array(digest));
 }
 
+async function hashPassword(password: string) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  return [scheme, rounds, base64url(salt), await passwordDigest(password, salt, rounds)].join("$");
+}
+
 export async function passwordMatches(password: string, stored: string) {
-  const [salt, digest] = stored.split(".");
-  return constantTime(await passwordDigest(password, decode(salt)), digest);
+  const [name, count, salt, digest, extra] = stored.split("$");
+  const iterations = Number(count);
+  if (name !== scheme || extra !== undefined || !salt || !digest || !Number.isInteger(iterations) ||
+    iterations < 1 || iterations > rounds) return false;
+  return constantTime(await passwordDigest(password, decode(salt), iterations), digest);
 }
 
 export type Access = "inherit" | "link" | "password";
@@ -49,8 +60,7 @@ export async function accessChange<T extends Access>(
     if (access !== "password" || typeof password !== "string" || Array.from(password).length < 8 || encoder.encode(password).length > 1024) {
       invalid("A password of at least 8 characters and at most 1024 bytes is required.");
     }
-    const salt = crypto.getRandomValues(new Uint8Array(16));
-    passwordHash = base64url(salt) + "." + await passwordDigest(password, salt);
+    passwordHash = await hashPassword(password);
   }
   if (access === "password" && !passwordHash) invalid("Set a password for password access.");
   return { access, passwordHash, rotated: !!body.rotate_link || access !== existing.access || password !== undefined };

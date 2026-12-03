@@ -17,10 +17,20 @@ The CLI is `{{AGENTDRAFT_CLI}}`. It needs Node 18 or newer and sits in this skil
 agentdraft publish ./report.html --title "Quarterly report"
 agentdraft publish ./site --project "$PROJECT_SLUG" --title "Campaign concepts"
 agentdraft publish ./site --draft "$DRAFT_SLUG"
-agentdraft project new "Video edits" --password-file ./draft-password
+agentdraft publish ./site --title "Board deck" --access password --password-file "$PASSWORD_FILE"
+agentdraft project new "Video edits" --password-file "$PASSWORD_FILE"
+agentdraft access "$DRAFT_SLUG" --access password --password-file "$PASSWORD_FILE"
+agentdraft access "$DRAFT_SLUG" --access link
+agentdraft access --project "$PROJECT_SLUG" --access password --password-file "$PASSWORD_FILE"
 ```
 
 A folder needs a root `index.html`. Use relative paths for its assets and pages. Republishing replaces the folder at the same share URL. Inspect the returned status before sharing. Password access can be inherited from a project. Share the unlock URL with its intended viewers, and retain the stable share URL for later use.
+
+## Password-protect a draft
+
+Title, project, expiry and access are set when a draft is created; `publish --draft` keeps them and rejects those flags. Use `agentdraft access` to add, change or remove a password on an existing draft or project. A new password or access mode signs everyone out and replaces the unlock URL.
+
+Passwords need at least 8 characters. When the owner gives you one, write it to a file outside the published folder. Otherwise generate one, for example `openssl rand -base64 18 > "$PASSWORD_FILE"` in a temporary directory, and tell the owner the password in your reply so they can pass it on. Delete the file once the command succeeds. The share URL then asks for the password; the printed unlock URL opens without it.
 
 The owner’s one-use setup prompt runs the installer with the agent ID of your harness, which places this folder in that harness’s user skill directory. GitLab Duo CLI needs `--enable-global-skills true` at startup to discover it. For `other`, add the printed line to the agent’s instructions.
 

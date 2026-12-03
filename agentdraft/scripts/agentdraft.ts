@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 
 type LocalFile = { path: string; hash: string; size: number; body: () => ReadStream | Buffer };
 type Project = { slug: string; url: string; unlock_url?: string; access: string };
+type AccessView = { url: string; unlock_url?: string; access: string; effectiveAccess?: string };
 type Draft = {
   url: string; unlock_url?: string; version: string; status: string; expires_at: number | null;
 };
@@ -28,9 +29,13 @@ const help = `AgentDraft CLI (Node 18+)
   agentdraft data <slug> [collection] [--since 1h] [--page /index.html]
   agentdraft data add <slug> <collection> '<json>'
   agentdraft project new <title> [--password-file <path>]
+  agentdraft access <draft-slug> --access <link|inherit|password> [--password-file <path>]
+  agentdraft access --project <slug> --access <link|password> [--password-file <path>]
 
 Publish options: --expires <days|never>, --access <link|inherit|password>,
                  --password-file <path>, --cover <path>, --note <text>, --include <glob>
+                 (title, project, expiry and access apply when a draft is created;
+                 change access on an existing draft or project with agentdraft access)
 Global options: --base <origin>, --json, --help`;
 
 const supportedFlags = new Set([
@@ -51,7 +56,8 @@ function parseArguments(args: string[]) {
       break;
     } else if (arg.startsWith("--")) {
       const name = arg.slice(2);
-      if (!(supportedFlags.has(name) || name === "include") || index + 1 === args.length) {
+      if (!(supportedFlags.has(name) || name === "include") || index + 1 === args.length ||
+        args[index + 1].startsWith("--")) {
         throw new Error("Unknown or incomplete option " + arg);
       }
       const value = args[++index];
@@ -444,9 +450,25 @@ async function run() {
     console.log(json ? JSON.stringify(project) : [project.slug, project.url, project.unlock_url].filter(Boolean).join("\n"));
     return;
   }
+  if (command === "access") {
+    const project = flags.get("project");
+    if (Boolean(first) === Boolean(project)) throw new Error("access needs a draft slug or --project <slug>, not both.");
+    const password = await passwordFromFile(flags);
+    if (!flags.has("access") && password === undefined) throw new Error("access needs --access or --password-file.");
+    const path = project ? "/projects/" + segment(project) : "/drafts/" + segment(first);
+    const view = await api<AccessView>(path, "PATCH", { access: flags.get("access"), password });
+    console.log(json ? JSON.stringify(view)
+      : [view.url, view.unlock_url, "Access: " + (view.effectiveAccess ?? view.access)].filter(Boolean).join("\n"));
+    return;
+  }
   if (command === "publish" && first) {
-    const files = await manifest(first, includes);
     const existing = flags.get("draft");
+    const creationOnly = ["title", "project", "expires", "access", "password-file"].filter(name => flags.has(name));
+    if (existing && creationOnly.length) {
+      throw new Error(creationOnly.map(name => "--" + name).join(", ") +
+        " only applies when a draft is created. Change access with agentdraft access " + existing + ".");
+    }
+    const files = await manifest(first, includes);
     const suffix = existing ? "/" + segment(existing) + "/deploys" : "";
     const pending = await api<Pending>("/drafts" + suffix, "POST", {
       manifest: files.map(({ body: _body, ...file }) => file),
