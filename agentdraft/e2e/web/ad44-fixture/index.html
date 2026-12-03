@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewer data check</title>
+</head>
+<body>
+<h1>Viewer data check</h1>
+<form id="form">
+  <label>Answer <input name="answer" required></label>
+  <button type="submit">Send</button>
+</form>
+<p id="status" role="status"></p>
+<ul id="answers" aria-label="Answers"></ul>
+<script src="/api/public/agentdraft.js"></script>
+<script>
+const form = document.getElementById('form')
+const status = document.getElementById('status')
+const list = document.getElementById('answers')
+async function render() {
+  const records = await agentdraft.collection('answers').list()
+  list.textContent = ''
+  for (const record of records) {
+    const item = document.createElement('li')
+    item.textContent = record.data.answer
+    list.append(item)
+  }
+}
+form.addEventListener('submit', async event => {
+  event.preventDefault()
+  try {
+    await agentdraft.collection('answers').add(Object.fromEntries(new FormData(form)))
+    status.textContent = 'Saved.'
+    await render()
+  } catch (error) {
+    status.textContent = 'Failed: ' + error.message
+  }
+})
+render().catch(error => { status.textContent = 'Read failed: ' + error.message })
+</script>
+</body>
+</html>

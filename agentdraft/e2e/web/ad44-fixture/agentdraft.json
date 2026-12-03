@@ -1,0 +1,5 @@
+{
+  "collections": {
+    "answers": { "viewers": ["add", "read"] }
+  }
+}

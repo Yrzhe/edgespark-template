@@ -32,7 +32,17 @@ const contentPolicy = [
   "frame-ancestors 'self'",
   "frame-src 'none'",
   "worker-src 'none'",
+  "connect-src 'self'",
 ];
+
+// Drafts are sandboxed without allow-same-origin, so the document has an opaque origin.
+// WebKit does not match 'self' for such a document's requests, which blocks the viewer
+// client's data calls, so every 'self' source also names the site's origin.
+function agentContentPolicy(request?: Request) {
+  const origin = request ? " " + requestOrigin(request) : "";
+  return contentPolicy.map(directive =>
+    directive.startsWith("frame-ancestors") ? directive : directive.replace("'self'", "'self'" + origin));
+}
 
 const systemPolicy = [
   "default-src 'none'",
@@ -51,9 +61,7 @@ export function viewerHeaders(agentContent = false, request?: Request) {
     "Referrer-Policy": "no-referrer",
     "X-Content-Type-Options": "nosniff",
     "Cache-Control": "private, no-store",
-    "Content-Security-Policy": (agentContent ? [...contentPolicy.map(directive =>
-      request && directive.startsWith("media-src") && requestOrigin(request).startsWith("http://")
-        ? directive + " " + requestOrigin(request) : directive),
+    "Content-Security-Policy": (agentContent ? [...agentContentPolicy(request),
       "sandbox allow-scripts allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox allow-modals",
     ] : systemPolicy).join("; "),
   });

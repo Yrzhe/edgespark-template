@@ -17,6 +17,7 @@ All notable changes to this template are documented here. Format: [Keep a Change
 ### Fixed
 - Publishing, viewer collections, draft and archive lists, the activity feed and draft file serving on production: joined database reads now give every column a unique name, because the production database returns rows keyed by column name and same-named columns overwrote each other.
 - Sign-up closes once the owner account exists.
+- Viewer comments, answers and picks save from iPhone Safari: the draft content policy names the site's origin next to `'self'` and allows `connect-src`, because WebKit did not match `'self'` for requests from the sandboxed draft page.
 
 ## [0.1.0] - 2026-11-29
 
