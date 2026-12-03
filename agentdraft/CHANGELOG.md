@@ -18,6 +18,7 @@ All notable changes to this template are documented here. Format: [Keep a Change
 ### Fixed
 - Publishing, viewer collections, draft and archive lists, the activity feed and draft file serving on production: joined database reads now give every column a unique name, because the production database returns rows keyed by column name and same-named columns overwrote each other.
 - Sign-up closes once the owner account exists.
+- The dashboard sidebar's project list no longer scrolls: long project titles end in an ellipsis instead of widening the list and showing a horizontal scrollbar.
 - Password access works on production. Setting a password returned 500 because production Workers reject PBKDF2 above 100,000 iterations; hashes now use 100,000 and record the iteration count (`pbkdf2-sha256$<count>$<salt>$<digest>`).
 - `agentdraft publish --draft` rejects `--title`, `--project`, `--expires`, `--access` and `--password-file` instead of ignoring them.
 - The CLI rejects an option whose value is missing (`--draft --access link` no longer reads `--access` as the slug), and `agentdraft access` without a draft slug or `--project` says what it needs.
